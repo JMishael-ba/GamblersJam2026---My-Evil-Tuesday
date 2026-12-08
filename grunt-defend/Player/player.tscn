@@ -18,3 +18,9 @@ texture = ExtResource("2_btcbx")
 [node name="RollTimer" type="Timer" parent="." unique_id=577102221]
 wait_time = 0.3
 one_shot = true
+
+[node name="PostRoll" type="Timer" parent="." unique_id=595052096]
+wait_time = 0.8
+
+[node name="FireRate" type="Timer" parent="." unique_id=886875810]
+wait_time = 0.5

@@ -6,15 +6,27 @@ const ACCELERATION : float = 600
 const DECELERATION : float = 300
 const ROLL : float = 2000
 const RECOIL : float = 600
+const STAMINA_REGEN_SEC : float = 40
 
-var stamina : float = 100
+var stamina : float = 100:
+	set(value):
+		stamina = clamp(value, 0, 100)
 var rolling : bool = false
+var stamina_regen : bool = false
 
 @onready var roll_timer: Timer = $RollTimer
+@onready var fire_rate: Timer = $FireRate
+@onready var post_roll: Timer = $PostRoll
 
 func _ready() -> void:
 	roll_timer.timeout.connect(roll_ended)
+	fire_rate.timeout.connect(shotgun_ended)
+	post_roll.timeout.connect(start_stamina_regen)
 	
+func _process(delta: float) -> void:
+	if stamina_regen && stamina < 100:
+		stamina += delta*STAMINA_REGEN_SEC
+		
 func _physics_process(delta: float) -> void:
 	player_walk(delta)
 	player_roll()
@@ -36,17 +48,25 @@ func player_walk(delta : float) -> void:
 
 func player_roll() -> void:
 	if rolling: return
-	
-	var direction : Vector2 = get_move_dir()
-	
-	if direction && Input.is_action_just_released("Roll"):
+		
+	if Input.is_action_just_released("Roll") && stamina >= 33:
+		stamina_regen = false
+		
+		stamina -= 33
+		
+		var direction : Vector2 = get_move_dir()
+		
+		if !direction:
+			direction = Vector2.RIGHT
+			
 		roll_timer.start()
 		rolling = true
 		velocity = ROLL*direction
 	
 func player_shoot() -> void:
-	if Input.is_action_just_pressed("Shoot"):
-		var direction : Vector2 = -(get_local_mouse_position()-position).normalized()
+	if fire_rate.is_stopped() && Input.is_action_just_pressed("Shoot"):
+		fire_rate.start()
+		var direction : Vector2 = -(get_global_mouse_position()-global_position).normalized()
 		
 		velocity += RECOIL*direction
 	
@@ -60,3 +80,10 @@ func roll_ended() -> void:
 	if get_move_dir() == Vector2.ZERO:
 		velocity = Vector2.ZERO
 	rolling = false
+	post_roll.start()
+
+func shotgun_ended() -> void:
+	fire_rate.stop()
+
+func start_stamina_regen() -> void:
+	stamina_regen = true
