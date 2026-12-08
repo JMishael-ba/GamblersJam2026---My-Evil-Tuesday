@@ -8,20 +8,28 @@ const ROLL : float = 2000
 const RECOIL : float = 600
 const STAMINA_REGEN_SEC : float = 40
 
+var health : int = 100
 var stamina : float = 100:
 	set(value):
 		stamina = clamp(value, 0, 100)
-var rolling : bool = false
+var rolling : bool = false #Player is immune during this period
 var stamina_regen : bool = false
+var damage : int = 100
 
+#Timers
 @onready var roll_timer: Timer = $RollTimer
 @onready var fire_rate: Timer = $FireRate
 @onready var post_roll: Timer = $PostRoll
+
+#Misc
+@onready var shotgun_blast: Area2D = $ShotgunBlast
 
 func _ready() -> void:
 	roll_timer.timeout.connect(roll_ended)
 	fire_rate.timeout.connect(shotgun_ended)
 	post_roll.timeout.connect(start_stamina_regen)
+	
+	PlayerGlobal.player = self
 	
 func _process(delta: float) -> void:
 	if stamina_regen && stamina < 100:
@@ -69,6 +77,11 @@ func player_shoot() -> void:
 		var direction : Vector2 = -(get_global_mouse_position()-global_position).normalized()
 		
 		velocity += RECOIL*direction
+		
+		shotgun_blast.monitoring = true
+		shotgun_blast.position = shotgun_blast.global_position.distance_to(global_position)*-direction.normalized()
+		shotgun_blast.look_at(get_global_mouse_position())
+		#set monitoring to false after the shotgun animation ends
 	
 
 func get_move_dir() -> Vector2:
@@ -84,6 +97,7 @@ func roll_ended() -> void:
 
 func shotgun_ended() -> void:
 	fire_rate.stop()
+	shotgun_blast.monitoring = false
 
 func start_stamina_regen() -> void:
 	stamina_regen = true

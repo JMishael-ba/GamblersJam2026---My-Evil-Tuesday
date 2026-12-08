@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://der783efht2jt"]
+
+[ext_resource type="Script" uid="uid://c8wsxwokmjsc2" path="res://Game_UI/power_up.gd" id="1_qjj53"]
+[ext_resource type="PackedScene" uid="uid://3lkl46hly7f2" path="res://Game_UI/power_select.tscn" id="2_7fjpr"]
+
+[node name="PowerUpScreen" type="CanvasLayer" unique_id=1442058141]
+script = ExtResource("1_qjj53")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=545288998]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=565349568]
+layout_mode = 2
+theme_override_constants/separation = 300
+alignment = 1
+
+[node name="PowerSelect" parent="CenterContainer/HBoxContainer" unique_id=1353547380 instance=ExtResource("2_7fjpr")]
+layout_mode = 2
+
+[node name="PowerSelect2" parent="CenterContainer/HBoxContainer" unique_id=1994500888 instance=ExtResource("2_7fjpr")]
+layout_mode = 2
+
+[node name="PowerSelect3" parent="CenterContainer/HBoxContainer" unique_id=950063076 instance=ExtResource("2_7fjpr")]
+layout_mode = 2

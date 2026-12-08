@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://3lkl46hly7f2"]
+
+[ext_resource type="Script" uid="uid://cc1kxknp68aud" path="res://Game_UI/power_select.gd" id="1_gl7gw"]
+[ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="1_n4rax"]
+
+[node name="PowerSelect" type="Control" unique_id=1353547380]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1024.0
+offset_bottom = -520.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("1_gl7gw")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1096464054]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("1_n4rax")
+
+[node name="Label" type="RichTextLabel" parent="." unique_id=447816078]
+layout_mode = 1
+offset_right = 127.0
+offset_bottom = 129.0
+text = "Hi im a power upf"
+fit_content = true
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1966592612]
+layout_mode = 1
+offset_right = 128.0
+offset_bottom = 128.0
