@@ -1,13 +1,17 @@
 extends CharacterBody2D
 class_name Player
 
-const MAX_SPEED : float = 1000
-const ACCELERATION : float = 600
-const DECELERATION : float = 300
-const ROLL : float = 2000
+const MAX_SPEED : float = 600
+const ROLL : float = 800
 const RECOIL : float = 600
 const STAMINA_REGEN_SEC : float = 40
 
+#Checks
+var using_UI : bool = false
+
+#Stats
+var acceleration : float = 400
+var deceleration : float = 400
 var health : int = 100
 var stamina : float = 100:
 	set(value):
@@ -23,6 +27,14 @@ var damage : int = 100
 
 #Misc
 @onready var shotgun_blast: Area2D = $ShotgunBlast
+@onready var blast_shape: CollisionShape2D = $ShotgunBlast/BlastShape
+
+#Visual
+@onready var player_body: AnimatedSprite2D = $PlayerBody
+@onready var hands: AnimatedSprite2D = $Hands
+
+@onready var player_animation: AnimationPlayer = $PlayerAnimation
+@onready var shotgun_animation: AnimationPlayer = $ShotgunAnimation
 
 func _ready() -> void:
 	roll_timer.timeout.connect(roll_ended)
@@ -30,30 +42,51 @@ func _ready() -> void:
 	post_roll.timeout.connect(start_stamina_regen)
 	
 	PlayerGlobal.player = self
+	set_animation("Idle", 1)
+	shotgun_animation.play("Idle")
 	
 func _process(delta: float) -> void:
 	if stamina_regen && stamina < 100:
 		stamina += delta*STAMINA_REGEN_SEC
-		
+	
+	var mouse_to_player : int = sign(get_global_mouse_position().x - global_position.x)
+	var flip = true
+	
+	if mouse_to_player == 1:
+		flip = false
+	
+	player_body.flip_h = flip
+	hands.flip_v = flip
+	
+	hands.look_at(get_global_mouse_position())
+	
 func _physics_process(delta: float) -> void:
+	var previous_magnitude : float = velocity.length()
 	player_walk(delta)
 	player_roll()
 	player_shoot()
 	move_and_slide()
-
+	update_animation(previous_magnitude)
+	
 func player_walk(delta : float) -> void:
 	if rolling: return
 	var direction : Vector2 = get_move_dir()
 	
 	if direction != Vector2.ZERO:
-		velocity += direction*delta*ACCELERATION
+		var previous_magnitude : float = velocity.length()
+		velocity += direction*delta*acceleration
 		velocity = velocity.normalized()*min(velocity.length(), MAX_SPEED)
-	elif (velocity != Vector2.ZERO):
-		velocity -= velocity.normalized()*delta*DECELERATION
 		
+		if (velocity.length() < previous_magnitude):
+			apply_deceleration(delta)
+		
+	elif (velocity != Vector2.ZERO):
+		apply_deceleration(delta)
 		if (velocity.length() < 100):
 			velocity = Vector2.ZERO
 
+func apply_deceleration(delta) -> void:
+	velocity -= velocity.normalized()*delta*deceleration
 func player_roll() -> void:
 	if rolling: return
 		
@@ -72,6 +105,8 @@ func player_roll() -> void:
 		velocity = ROLL*direction
 	
 func player_shoot() -> void:
+	if using_UI: return
+	
 	if fire_rate.is_stopped() && Input.is_action_just_pressed("Shoot"):
 		fire_rate.start()
 		var direction : Vector2 = -(get_global_mouse_position()-global_position).normalized()
@@ -79,10 +114,13 @@ func player_shoot() -> void:
 		velocity += RECOIL*direction
 		
 		shotgun_blast.monitoring = true
-		shotgun_blast.position = shotgun_blast.global_position.distance_to(global_position)*-direction.normalized()
 		shotgun_blast.look_at(get_global_mouse_position())
+		
+		shotgun_animation.play("Fire", -1, 1/fire_rate.wait_time)
+		await shotgun_animation.animation_finished
+		shotgun_animation.play("Idle")
+		shotgun_blast.monitoring = false
 		#set monitoring to false after the shotgun animation ends
-	
 
 func get_move_dir() -> Vector2:
 	var x_direction : float = Input.get_axis("Walk_Left", "Walk_Right")
@@ -97,7 +135,21 @@ func roll_ended() -> void:
 
 func shotgun_ended() -> void:
 	fire_rate.stop()
-	shotgun_blast.monitoring = false
 
 func start_stamina_regen() -> void:
 	stamina_regen = true
+
+func update_animation(previous_magnitude : float) -> void:
+	var current_magnitude : float = velocity.length()
+	if current_magnitude > previous_magnitude || current_magnitude+50 > MAX_SPEED:
+		var ratio : float = (current_magnitude/MAX_SPEED)+0.3
+		set_animation("Walking", ratio)
+	elif current_magnitude < previous_magnitude && current_magnitude > 1:
+		set_animation("Decelerating", 1)
+	else:
+		set_animation("Idle", 1)
+	
+func set_animation(animation : String, speed : float) -> void:
+	player_animation.speed_scale = speed
+	if (!player_animation.current_animation == animation):
+		player_animation.play(animation)

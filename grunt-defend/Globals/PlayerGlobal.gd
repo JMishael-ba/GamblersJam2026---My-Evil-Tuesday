@@ -1,6 +1,7 @@
 extends Node
 
 var player : Player
+var powers : Array
 var upgrade_timer : Timer = Timer.new()
 
 const POWER_UP_UI = preload("uid://der783efht2jt")

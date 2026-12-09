@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cb3h8jxjg6ajq"]
+
+[ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="1_imkfe"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=45229074]
+
+[node name="HBoxContainer" type="GridContainer" parent="." unique_id=766008125]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -524.0
+offset_right = 524.0
+grow_vertical = 0
+
+[node name="TextureRect5" type="TextureRect" parent="HBoxContainer" unique_id=1956220901]
+layout_mode = 2
+texture = ExtResource("1_imkfe")
+
+[node name="TextureRect4" type="TextureRect" parent="HBoxContainer" unique_id=1662688581]
+layout_mode = 2
+texture = ExtResource("1_imkfe")
+
+[node name="TextureRect6" type="TextureRect" parent="HBoxContainer" unique_id=507201552]
+layout_mode = 2
+texture = ExtResource("1_imkfe")
+
+[node name="TextureRect7" type="TextureRect" parent="HBoxContainer" unique_id=1895562524]
+layout_mode = 2
+texture = ExtResource("1_imkfe")
