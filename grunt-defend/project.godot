@@ -53,6 +53,10 @@ Shoot={
 ]
 }
 
+[layer_names]
+
+2d_navigation/layer_1="NPC navigation"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

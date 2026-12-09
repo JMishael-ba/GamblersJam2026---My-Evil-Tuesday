@@ -2,10 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://cgcbkftaav2fu" path="res://Player/player.tscn" id="1_fj7yv"]
 [ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="2_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://dg58xxelsn5y" path="res://NPCs/gran_player.tscn" id="3_tlwt5"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_aqk2v"]
+vertices = PackedVector2Array(1728.9609, 1177.0469, -1543.4922, 1195.9297, -1441.4688, -884.03125, 1721.0313, -894.96094)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-1451, -894, 1731, -905, 1739, 1187, -1554, 1206)])
 
 [node name="World" type="Node2D" unique_id=1005280485]
 
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=881469266]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_aqk2v")
+
 [node name="Player" parent="." unique_id=1110578662 instance=ExtResource("1_fj7yv")]
+position = Vector2(271, -139)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1975943319]
 zoom = Vector2(0.5, 0.5)
@@ -13,3 +24,17 @@ zoom = Vector2(0.5, 0.5)
 [node name="Icon" type="Sprite2D" parent="." unique_id=621306356]
 position = Vector2(551, 171)
 texture = ExtResource("2_tlwt5")
+
+[node name="Players" type="Node" parent="." unique_id=461409461]
+
+[node name="GranPlayer3" parent="Players" unique_id=1952534449 node_paths=PackedStringArray("destination") instance=ExtResource("3_tlwt5")]
+position = Vector2(-306, 470)
+destination = NodePath("../../Player")
+
+[node name="GranPlayer2" parent="Players" unique_id=1029367696 node_paths=PackedStringArray("destination") instance=ExtResource("3_tlwt5")]
+position = Vector2(-440, -90)
+destination = NodePath("../../Player")
+
+[node name="GranPlayer" parent="Players" unique_id=249489570 node_paths=PackedStringArray("destination") instance=ExtResource("3_tlwt5")]
+position = Vector2(-382, 263)
+destination = NodePath("../../Player")
