@@ -4,40 +4,54 @@ class_name PowerUpScreen
 const POWER_SELECT = preload("uid://3lkl46hly7f2")
 
 @onready var h_box_container: HBoxContainer = $CenterContainer/HBoxContainer
+@onready var color: ColorRect = $Color
+@onready var power_intervals: Timer = $PowerIntervals
+
+var power_ups : Array[PowerUp]
+var active : bool = true
 
 signal finished()
 
 func _ready() -> void:
 	PlayerGlobal.player.using_UI = true
 	
-	var selected : Array[PowerUp.PowerType]
+	var selected : Array[PowersGlobal.PowerType]
 	
 	while selected.size() < 3:
-		var power : PowerUp.PowerType = PowerUp.PowerType.values().pick_random()
+		var power : PowersGlobal.PowerType = PowersGlobal.PowerType.values().pick_random()
 		
 		if !selected.has(power):
 			selected.append(power)
 	
-	for power_up : PowerUp.PowerType in selected:
+	for power_up : PowersGlobal.PowerType in selected:
 		var power_select : PowerUp = POWER_SELECT.instantiate()
 		power_select.power = power_up
 		
+		power_ups.append(power_select)
+		
 		h_box_container.add_child(power_select)
 		power_select.button.pressed.connect(power_chosen.bind(power_up))
-
-func power_chosen(power : PowerUp.PowerType) -> void:
+		power_intervals.start()
+		await power_intervals.timeout
+		
+	await power_ups[2].animation_player.animation_finished
+	enable_power_up_select(true)
+func power_chosen(power : PowersGlobal.PowerType) -> void:
+	if !active: return
+	PlayerGlobal.add_power(power)
+		
 	match(power):
-		PowerUp.PowerType.SteelSheath:
+		PowersGlobal.PowerType.SteelSheath:
 			steel_sheathed()
-		PowerUp.PowerType.HigherCaliber:
+		PowersGlobal.PowerType.HigherCaliber:
 			higher_caliber()
-		PowerUp.PowerType.TriggerHappy:
+		PowersGlobal.PowerType.TriggerHappy:
 			trigger_happy()
-		PowerUp.PowerType.Vegetables:
+		PowersGlobal.PowerType.Vegetables:
 			vegetables()
-		PowerUp.PowerType.LegDay:
+		PowersGlobal.PowerType.LegDay:
 			leg_day()
-		PowerUp.PowerType.SlimBarrel:
+		PowersGlobal.PowerType.SlimBarrel:
 			slim_barrel()
 	finish()
 
@@ -57,7 +71,20 @@ func slim_barrel() -> void:
 	PlayerGlobal.player.blast_shape.position.x = PlayerGlobal.player.blast_shape.shape.size.x*0.5
 
 func finish() -> void:
+	active = false
 	PlayerGlobal.player.using_UI = false
+	
+	enable_power_up_select(false)
+	for power_select : PowerUp in power_ups:
+		power_select.animation_player.play("Disappear")
+		power_intervals.start()
+		await power_intervals.timeout
+	
+	await power_ups[2].animation_player.animation_finished
+	
 	finished.emit()
 	queue_free()
 	
+func enable_power_up_select(enabled : bool) -> void:
+	for power_select : PowerUp in power_ups:
+		power_select.enabled = enabled
