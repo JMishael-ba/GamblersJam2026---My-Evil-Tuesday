@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bouf0jhap4ej8"]
 
-[ext_resource type="PackedScene" path="res://Player/player.tscn" id="1_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://gug8ancmgo5w" path="res://Player/player.tscn" id="1_fj7yv"]
 [ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="2_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cb3h8jxjg6ajq" path="res://Game_UI/game_ui.tscn" id="3_tlwt5"]
 
@@ -8,8 +8,8 @@
 
 [node name="Player" parent="." unique_id=1110578662 instance=ExtResource("1_fj7yv")]
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1975943319]
-zoom = Vector2(0.65, 0.65)
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=515794852]
+zoom = Vector2(0.6, 0.6)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=621306356]
 position = Vector2(551, 171)
