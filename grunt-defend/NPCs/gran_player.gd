@@ -1,9 +1,14 @@
 class_name GranPlayer #done so we can use this for inheretance
 extends CharacterBody2D
 
-const WALKSPEED: int = 200
+@export_category("'Player' behavior")
+@export var destination : Node2D ##This selects it's target/destination, could be used for sabotage but might be out of scope for this one
+@export var WALKSPEED: int = 200 ##Base speed, Varies it's walkspeed from 0.8x till 2x multiplier
+@export var minDistance : int = 300 ##When to stop following the player
+@export var slipMulti: float = 0.0005 ##the lower the slipperier
 
-@export var destination : Node2D
+var MAX_SPEED: int = 2000
+
 @onready var navAgent := $NavigationAgent2D as NavigationAgent2D
 @onready var sprite := $AnimatedSprite2D as AnimatedSprite2D
 @onready var timepath := $PathTimer as Timer
@@ -12,7 +17,7 @@ const WALKSPEED: int = 200
 func _ready() -> void:
 	timepath.start() #starts the timer
 	
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	
 	var walk_time : float = 0.01 #for sfx
 	var walk_volume : float = -6 #for sfx
@@ -22,17 +27,24 @@ func _physics_process(_delta: float) -> void:
 	var ang = despos.angle()
 	var lineToDestination = sqrt((despos.x**2) + (despos.y**2)) #this calculate the distance from the player/destination in a straight line
 	
-	#CHANGE THIS PART
-	next_velocity= dir*(WALKSPEED+randi_range(50,120))
-	sprite.rotation = ang + PI/2
-	
-	print(lineToDestination)
+	next_velocity= dir*WALKSPEED*randf_range(0.70,2)
+	# sprite.rotation = ang + PI/2 could be reused for arm swing
 	
 	#copy player stuff so that it slides 
-	if lineToDestination < 200: #if they're closer than that, stop 
-		velocity = Vector2(0,0)
-	else:
-		velocity = next_velocity 
+	if lineToDestination > minDistance: #if your farther than minimum distance, run towards
+		if velocity<next_velocity:
+			velocity += next_velocity*(slipMulti/delta)*(lineToDestination/120)
+		else: velocity = next_velocity 
+	elif lineToDestination < (minDistance*randf_range(0.8,1)): #if your closer than minimum distance, run away
+		if velocity>next_velocity:
+			velocity -= next_velocity*(slipMulti/delta)*(lineToDestination/120)
+		#else: velocity = -next_velocity 
+	elif (velocity.length() < 500):
+		velocity = Vector2.ZERO
+	#else: #if your equal to it, stay
+		#velocity -= next_velocity*(slipMulti/delta)*(lineToDestination/100)
+	print(self,lineToDestination)
+	print(self, velocity)
 	
 	'''
 	if next_velocity != Vector2.ZERO:

@@ -16,9 +16,11 @@ visible = false
 navigation_polygon = SubResource("NavigationPolygon_aqk2v")
 
 [node name="Player" parent="." unique_id=1110578662 instance=ExtResource("1_fj7yv")]
-position = Vector2(271, -139)
+position = Vector2(-429, -355)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1975943319]
+visible = false
+position = Vector2(-2, 6)
 zoom = Vector2(0.5, 0.5)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=621306356]
@@ -30,11 +32,14 @@ texture = ExtResource("2_tlwt5")
 [node name="GranPlayer3" parent="Players" unique_id=1952534449 node_paths=PackedStringArray("destination") instance=ExtResource("3_tlwt5")]
 position = Vector2(-306, 470)
 destination = NodePath("../../Player")
+WALKSPEED = 500
 
 [node name="GranPlayer2" parent="Players" unique_id=1029367696 node_paths=PackedStringArray("destination") instance=ExtResource("3_tlwt5")]
 position = Vector2(-440, -90)
 destination = NodePath("../../Player")
+WALKSPEED = 400
 
 [node name="GranPlayer" parent="Players" unique_id=249489570 node_paths=PackedStringArray("destination") instance=ExtResource("3_tlwt5")]
-position = Vector2(-382, 263)
+position = Vector2(769, -378)
 destination = NodePath("../../Player")
+minDistance = 700
