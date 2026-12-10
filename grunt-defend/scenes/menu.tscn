@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dxyjy820sfem1"]
+
+[ext_resource type="Script" uid="uid://csjwb4did3uis" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://pv85pbyw6wlo" path="res://assets/jocelynsyrusmeschackgobarba.jpg" id="2_vjb58"]
+
+[node name="Menu" type="Control" unique_id=841792515]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yqeox")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1686221116]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_vjb58")
+expand_mode = 1
+
+[node name="Play" type="TextureButton" parent="." unique_id=1053825139]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_vjb58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Play" unique_id=1750620696]
+layout_mode = 0
+offset_right = 842.0
+offset_bottom = 139.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 64
+text = "PLAY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Settings" type="TextureButton" parent="." unique_id=1186703218]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_vjb58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="Settings" unique_id=996733972]
+layout_mode = 0
+offset_left = 139.0
+offset_right = 981.0
+offset_bottom = 139.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 64
+text = "SETTINGS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Quit" type="TextureButton" parent="." unique_id=492645671]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_vjb58")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="Quit" unique_id=2123230456]
+layout_mode = 0
+offset_left = 139.0
+offset_right = 981.0
+offset_bottom = 139.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 64
+text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title" type="TextureRect" parent="." unique_id=830984310]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_vjb58")
+expand_mode = 1
+
+[connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]

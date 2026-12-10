@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dxlj1mesvfd47"]
+
+[ext_resource type="Script" uid="uid://1lbw64tk7txu" path="res://scripts/settings.gd" id="1_5p8wc"]
+[ext_resource type="Texture2D" uid="uid://pv85pbyw6wlo" path="res://assets/jocelynsyrusmeschackgobarba.jpg" id="2_r6d6q"]
+
+[node name="Settings" type="Control" unique_id=2144548483]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5p8wc")
+
+[node name="SettingsBackground" type="TextureRect" parent="." unique_id=1005284496]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_r6d6q")
+expand_mode = 1
+
+[node name="ExitButton" type="TextureButton" parent="." unique_id=2011402611]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_normal = ExtResource("2_r6d6q")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Master" type="HSlider" parent="." unique_id=1304196840]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 16.0
+min_value = -15.0
+max_value = 15.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Master" unique_id=207241524]
+layout_mode = 0
+offset_right = 287.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "MASTER VOLUME"
+vertical_alignment = 1
+
+[node name="BGM" type="HSlider" parent="." unique_id=272001130]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 16.0
+min_value = -15.0
+max_value = 15.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="BGM" unique_id=1552740045]
+layout_mode = 0
+offset_right = 287.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "BACKGROUND MUSIC"
+vertical_alignment = 1
+
+[node name="SFX" type="HSlider" parent="." unique_id=405283738]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 16.0
+min_value = -15.0
+max_value = 15.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="SFX" unique_id=1091391164]
+layout_mode = 0
+offset_right = 287.0
+offset_bottom = 50.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/normal_font_size = 48
+text = "SOUND EFFECTS"
+vertical_alignment = 1
+
+[connection signal="drag_ended" from="Master" to="." method="_on_master_drag_ended"]
+[connection signal="drag_ended" from="BGM" to="." method="_on_bgm_drag_ended"]
+[connection signal="drag_ended" from="SFX" to="." method="_on_sfx_drag_ended"]
