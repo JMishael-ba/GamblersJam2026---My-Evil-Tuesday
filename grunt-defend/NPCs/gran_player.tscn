@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dg58xxelsn5y"]
+
+[ext_resource type="Script" uid="uid://dhq2rxxtkabqj" path="res://NPCs/gran_player.gd" id="1_7qcie"]
+[ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="1_wdqs8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7qcie"]
+atlas = ExtResource("1_wdqs8")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t6gd5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7qcie")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_in728"]
+radius = 56.008926
+
+[node name="GranPlayer" type="CharacterBody2D" unique_id=1952534449]
+script = ExtResource("1_7qcie")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1992759293]
+sprite_frames = SubResource("SpriteFrames_t6gd5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612008665]
+shape = SubResource("CircleShape2D_in728")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=247548345]
+avoidance_enabled = true
+radius = 352.97
+debug_enabled = true
+
+[node name="PathTimer" type="Timer" parent="." unique_id=1076338789]
+wait_time = 0.154
+
+[node name="KillRadius" type="Area2D" parent="." unique_id=1417678569]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="KillRadius" unique_id=361357140]
+shape = SubResource("CircleShape2D_in728")
+debug_color = Color(0.6132514, 0, 0.14078507, 0.41960785)
+
+[connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
