@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cb3h8jxjg6ajq"]
+
+[ext_resource type="Script" uid="uid://bcghfy5adhelu" path="res://Game_UI/game_ui.gd" id="1_8no6r"]
+
+[node name="GameUI" type="CanvasLayer" unique_id=45229074]
+script = ExtResource("1_8no6r")
+
+[node name="PowerStacks" type="HBoxContainer" parent="." unique_id=1587809937]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+offset_right = 814.0
+grow_vertical = 0
+theme_override_constants/separation = 50
