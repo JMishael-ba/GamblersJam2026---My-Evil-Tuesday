@@ -24,7 +24,7 @@ func _ready() -> void:
 	destination = PlayerGlobal.player #it's a attacker so it goes to the player first
 	minDistance = 550
 	walkSpeed=200
-	spriteHand.rotation = -PI/2 #makes it so that the gun is pointed right, may change
+	spriteHands.rotation = -PI/2 #makes it so that the gun is pointed right, may change
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ciox5hm2pseh1"]
+
+[ext_resource type="PackedScene" uid="uid://gug8ancmgo5w" path="res://Player/player.tscn" id="1_d23qb"]
+[ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="2_v53ek"]
+[ext_resource type="PackedScene" uid="uid://cb3h8jxjg6ajq" path="res://Game_UI/game_ui.tscn" id="3_072lh"]
+[ext_resource type="PackedScene" uid="uid://qbfs63fcu25h" path="res://NPCs/Shooter/ranged_player.tscn" id="4_8sf0j"]
+[ext_resource type="PackedScene" uid="uid://h7sy30qw3vdr" path="res://NPCs/Melee/melee_player.tscn" id="5_75hnb"]
+[ext_resource type="Resource" uid="uid://b781w2gvk52e5" path="res://Resources/NPCs/Duelist.tres" id="6_v53ek"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ywmix"]
+vertices = PackedVector2Array(26162.29, -14313.094, 27222.688, 20787.094, -25039.297, 21250.898, -22654.64, -14775.906)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-22664, -14786, 26172, -14323, 27233, 20797, -25050, 21261)])
+
+[node name="NPCworldtest" type="Node2D" unique_id=1610639514]
+
+[node name="Player" parent="." unique_id=1110578662 instance=ExtResource("1_d23qb")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1344205687]
+zoom = Vector2(0.6, 0.6)
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1689870344]
+position = Vector2(551, 171)
+texture = ExtResource("2_v53ek")
+
+[node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("3_072lh")]
+
+[node name="NPC" type="Node" parent="." unique_id=1282772322]
+
+[node name="RangedPlayer2" parent="NPC" unique_id=1952534449 instance=ExtResource("4_8sf0j")]
+position = Vector2(647, -1317)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="NPC" unique_id=1720608382]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_ywmix")
+
+[node name="MeleePlayer" parent="NPC" unique_id=714911303 instance=ExtResource("5_75hnb")]
+position = Vector2(1800, -251)
+stats = ExtResource("6_v53ek")
+
+[node name="RangedPlayer" parent="NPC" unique_id=1445145941 instance=ExtResource("4_8sf0j")]
+position = Vector2(-1599, -1256)
+
+[node name="MeleePlayer2" parent="NPC" unique_id=1515595254 instance=ExtResource("5_75hnb")]
+position = Vector2(-1466, 669)
+stats = ExtResource("6_v53ek")

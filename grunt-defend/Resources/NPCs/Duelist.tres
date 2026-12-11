@@ -5,8 +5,7 @@
 [resource]
 script = ExtResource("1_1nfn3")
 minDistance = 200
-slipMulti = 15.0
 NPC_type = "Duelist"
 health = 100
-walkSpeed = 700
+walkSpeed = 300
 metadata/_custom_type_script = "uid://dvetihsytb6dd"

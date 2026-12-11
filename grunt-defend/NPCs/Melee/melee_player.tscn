@@ -10,6 +10,7 @@ script = ExtResource("2_2sgun")
 [node name="PathTimer" parent="." index="3" unique_id=1076338789]
 wait_time = 0.06
 
-[node name="Hands" parent="Arms" parent_id_path=PackedInt32Array(2053957168) index="0" unique_id=1018724573]
-position = Vector2(0.25387573, -0.43769836)
-offset = Vector2(558.55383, 69.38014)
+[node name="Hands" parent="Arms" parent_id_path=PackedInt32Array(1573487387) index="0" unique_id=491890418]
+position = Vector2(0.17349243, 17.568993)
+scale = Vector2(0.241011, 0.07922887)
+offset = Vector2(555.2715, -146.02014)

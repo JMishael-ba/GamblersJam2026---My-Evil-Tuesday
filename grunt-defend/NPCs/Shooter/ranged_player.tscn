@@ -9,15 +9,10 @@ script = ExtResource("2_4off7")
 [node name="KillRadius" parent="." index="4" unique_id=1417678569]
 visible = true
 
-[node name="Hands" parent="Arms" parent_id_path=PackedInt32Array(2053957168) index="0" unique_id=1018724573]
-position = Vector2(1.1920929e-07, 26.999998)
-scale = Vector2(0.14438829, 0.10110347)
-offset = Vector2(-22.37837, -14.556595)
-
-[node name="Marker2D" type="Marker2D" parent="Arms" parent_id_path=PackedInt32Array(2053957168) index="1" unique_id=711503043]
-position = Vector2(0, -70)
-
-[node name="Cooldown" type="Timer" parent="." index="7" unique_id=2119547630]
+[node name="Cooldown" type="Timer" parent="." index="5" unique_id=2119547630]
 wait_time = 0.4
+
+[node name="Marker2D" type="Marker2D" parent="Arms" parent_id_path=PackedInt32Array(1573487387) index="0" unique_id=711503043]
+position = Vector2(0, -70)
 
 [connection signal="timeout" from="Cooldown" to="." method="_on_cooldown_timeout"]

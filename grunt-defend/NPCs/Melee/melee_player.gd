@@ -14,7 +14,7 @@ Apply Resources
 @export_category("Class Type")
 @export var stats: NPC_class
 
-# Called when the node enters the scene tree for the first time.
+# Called when the node enters the scene tree for the first time
 func _ready() -> void:
 	#Statistics
 	destination = PlayerGlobal.player #it's a attacker so it goes to the player first
