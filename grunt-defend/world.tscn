@@ -1,18 +1,27 @@
 [gd_scene format=3 uid="uid://bouf0jhap4ej8"]
 
+[ext_resource type="Texture2D" uid="uid://1jx2pn37k11r" path="res://Sprites/temp_map.png" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://gug8ancmgo5w" path="res://Player/player.tscn" id="1_fj7yv"]
 [ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="2_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cb3h8jxjg6ajq" path="res://Game_UI/game_ui.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://c2d6m5flyp8of" path="res://Task/task_game_ui.tscn" id="5_036b0"]
 
 [node name="World" type="Node2D" unique_id=1005280485]
+
+[node name="TempMap" type="Sprite2D" parent="." unique_id=1046234045]
+position = Vector2(54, 79)
+scale = Vector2(2, 2)
+texture = ExtResource("1_aqk2v")
 
 [node name="Player" parent="." unique_id=1110578662 instance=ExtResource("1_fj7yv")]
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=515794852]
-zoom = Vector2(0.6, 0.6)
+zoom = Vector2(0.3, 0.3)
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=621306356]
 position = Vector2(551, 171)
 texture = ExtResource("2_tlwt5")
 
 [node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("3_tlwt5")]
+
+[node name="TaskGameUI" parent="." unique_id=772922260 instance=ExtResource("5_036b0")]

@@ -10,6 +10,7 @@ var color_values : Array[Color] = [
 	Color("#ff4342"),
 	Color("#ac01e4"),
 ]
+
 var stacks : int = 0:
 	set(value):
 		stacks = value

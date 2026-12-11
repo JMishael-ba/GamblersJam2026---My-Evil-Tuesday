@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3lkl46hly7f2"]
 
-[ext_resource type="Script" uid="uid://cc1kxknp68aud" path="res://Game_UI/power_select.gd" id="1_gl7gw"]
+[ext_resource type="Script" uid="uid://c1m57n177et2t" path="res://Game_UI/power_select.gd" id="1_gl7gw"]
 [ext_resource type="Texture2D" uid="uid://cxpque5lqflx5" path="res://Sprites/Vegetables.png" id="2_gl7gw"]
 
 [sub_resource type="Animation" id="Animation_gl7gw"]
@@ -14,7 +14,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.19999999, 0.5),
-"transitions": PackedFloat32Array(0.25881633, 1.5691682, 1),
+"transitions": PackedFloat32Array(0.26794347, 1.5691682, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1e-05, 1e-05)]
 }

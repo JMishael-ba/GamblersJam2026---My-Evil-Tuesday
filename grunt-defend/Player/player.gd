@@ -7,7 +7,11 @@ const RECOIL : float = 600
 const STAMINA_REGEN_SEC : float = 40
 
 #Checks
-var using_UI : bool = false
+var using_UI : bool = false:
+	set(value):
+		using_UI = value
+		if !using_UI: 
+			OutOfUI.emit()
 
 #Stats
 var acceleration : float = 400
@@ -20,6 +24,7 @@ var rolling : bool = false #Player is immune during this period
 var stamina_regen : bool = false
 var damage : int = 100
 
+signal OutOfUI()
 #Timers
 @onready var roll_timer: Timer = $RollTimer
 @onready var fire_rate: Timer = $FireRate
@@ -107,7 +112,7 @@ func player_roll() -> void:
 func player_shoot() -> void:
 	if using_UI: return
 	
-	if fire_rate.is_stopped() && Input.is_action_just_pressed("Shoot"):
+	if fire_rate.is_stopped() && Input.is_action_pressed("Shoot"):
 		fire_rate.start()
 		var direction : Vector2 = -(get_global_mouse_position()-global_position).normalized()
 		

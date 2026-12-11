@@ -17,7 +17,7 @@ var power_info : Dictionary[PowerType, Dictionary] = {
 	},
 	PowerType.HigherCaliber : {
 		"Description" : "Your bullets deal 1.1x more damage",
-		"Icon" : preload("uid://ckhx41j1wrbw5"),
+		"Icon" : preload("uid://cxncf504tbbkv"),
 		"Name" : "Higher Caliber"
 	},
 	PowerType.TriggerHappy : {

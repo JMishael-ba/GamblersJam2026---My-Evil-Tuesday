@@ -13,6 +13,9 @@ var active : bool = true
 signal finished()
 
 func _ready() -> void:
+	if PlayerGlobal.player.using_UI:
+		await PlayerGlobal.player.OutOfUI
+		
 	PlayerGlobal.player.using_UI = true
 	
 	var selected : Array[PowersGlobal.PowerType]
@@ -33,9 +36,10 @@ func _ready() -> void:
 		power_select.button.pressed.connect(power_chosen.bind(power_up))
 		power_intervals.start()
 		await power_intervals.timeout
-		
+	
 	await power_ups[2].animation_player.animation_finished
 	enable_power_up_select(true)
+
 func power_chosen(power : PowersGlobal.PowerType) -> void:
 	if !active: return
 	PlayerGlobal.add_power(power)

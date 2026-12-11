@@ -13,3 +13,9 @@ offset_top = -56.0
 offset_right = 814.0
 grow_vertical = 0
 theme_override_constants/separation = 50
+
+[node name="TaskBar" type="VBoxContainer" parent="." unique_id=1234445871]
+offset_top = 125.0
+offset_right = 168.0
+offset_bottom = 519.0
+theme_override_constants/separation = 100
