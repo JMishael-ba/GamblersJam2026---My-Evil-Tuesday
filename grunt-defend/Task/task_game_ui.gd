@@ -1,5 +1,5 @@
 extends CanvasLayer
-
+class_name TaskGameUI
 @export var task_type : TasksGlobal.Tasks
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var title: Label = $Title
@@ -58,3 +58,4 @@ func task_won() -> void:
 	await animation_player.animation_finished
 	queue_free()
 	PlayerGlobal.player.using_UI = false
+	PlayerGlobal.call_upgrades(true)

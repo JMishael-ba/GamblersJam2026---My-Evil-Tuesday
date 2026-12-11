@@ -7,6 +7,7 @@ const TASK_NOTIFICATION = preload("uid://bhtlvoo1aw7jd")
 
 @onready var power_stacks: HBoxContainer = $PowerStacks
 @onready var task_bar: VBoxContainer = $TaskBar
+@onready var compounded_task_timer: Timer = $CompoundedTaskTimer
 
 var power_icons : Dictionary[PowersGlobal.PowerType, PowerIcon]
 var task_notifications : Dictionary[TasksGlobal.Tasks, TaskNotification]
@@ -33,6 +34,14 @@ func task_added(task : TasksGlobal.Tasks) -> void:
 	task_bar.add_child(task_notifications[task])
 
 func task_remove(task : TasksGlobal.Tasks, _succeeded : bool) -> void:
+	PlayerGlobal.removing_task_notif = true
+	
 	await task_notifications[task].exit_task()
 	task_notifications[task].queue_free()
 	task_notifications[task] = null
+	
+	PlayerGlobal.removing_task_notif = false
+	PlayerGlobal.RemovingNotification.emit()
+	
+	if (PlayerGlobal.compounded_tasks > 0):
+		PlayerGlobal.add_task(true)

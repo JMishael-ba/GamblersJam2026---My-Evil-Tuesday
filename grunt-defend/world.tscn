@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://gug8ancmgo5w" path="res://Player/player.tscn" id="1_fj7yv"]
 [ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="2_tlwt5"]
 [ext_resource type="PackedScene" uid="uid://cb3h8jxjg6ajq" path="res://Game_UI/game_ui.tscn" id="3_tlwt5"]
-[ext_resource type="PackedScene" uid="uid://c2d6m5flyp8of" path="res://Task/task_game_ui.tscn" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://bddxfhylm41gr" path="res://Task/task_giver.tscn" id="5_036b0"]
 
 [node name="World" type="Node2D" unique_id=1005280485]
 
@@ -24,4 +24,5 @@ texture = ExtResource("2_tlwt5")
 
 [node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("3_tlwt5")]
 
-[node name="TaskGameUI" parent="." unique_id=772922260 instance=ExtResource("5_036b0")]
+[node name="TaskGiver" parent="." unique_id=1500701644 instance=ExtResource("5_036b0")]
+position = Vector2(-301, -870)

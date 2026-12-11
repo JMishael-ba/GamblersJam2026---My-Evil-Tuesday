@@ -1,10 +1,12 @@
 extends Node
 
-const TASK_EXPIRY : int = 10 #seconds
+const TASK_EXPIRY : int = 66 #seconds
 enum Tasks {
 	WaterPlants,
 	TicTacToe,
 	FeedTheCat,
+	Homework,
+	ClipToes
 }
 
 var task_info : Dictionary[Tasks, Dictionary] = {
@@ -14,13 +16,23 @@ var task_info : Dictionary[Tasks, Dictionary] = {
 		"Game" : preload("uid://b736ku01y2bp")
 	},
 	Tasks.TicTacToe : {
-		"Description" : "I need to beat you in tic-tac-toe THIS INSTANT!",
+		"Description" : "I need to beat YOU in tic-tac-toe! THIS INSTANT!",
 		"Title": "Fail Tic-Tac-Toe!",
 		"Game" : preload("uid://b736ku01y2bp")
 	},
 	Tasks.FeedTheCat : {
 		"Description" : "The evil cat is starving! She needs MEAT!",
 		"Title": "Avoid And Feed The Cat!",
+		"Game" : preload("uid://b736ku01y2bp")
+	},
+	Tasks.Homework : {
+		"Description" : "My HOMEWORK is taking too long! FINISH IT!",
+		"Title": "Multiple Choice!",
+		"Game" : preload("uid://b736ku01y2bp")
+	},
+	Tasks.ClipToes : {
+		"Description" : "My toenails are too long! Clip them!",
+		"Title": "Clip the toenails!",
 		"Game" : preload("uid://b736ku01y2bp")
 	},
 }

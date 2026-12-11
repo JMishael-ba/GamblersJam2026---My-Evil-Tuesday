@@ -33,7 +33,6 @@ func _ready() -> void:
 		power_ups.append(power_select)
 		
 		h_box_container.add_child(power_select)
-		power_select.button.pressed.connect(power_chosen.bind(power_up))
 		power_intervals.start()
 		await power_intervals.timeout
 	
@@ -86,9 +85,16 @@ func finish() -> void:
 	
 	await power_ups[2].animation_player.animation_finished
 	
+	if PlayerGlobal.compounding_power_ups > 0:
+		PlayerGlobal.call_upgrades(true)
+		
 	finished.emit()
 	queue_free()
 	
 func enable_power_up_select(enabled : bool) -> void:
 	for power_select : PowerUp in power_ups:
+		if enabled:
+			power_select.button.pressed.connect(power_chosen.bind(power_select.power))
+		else:
+			power_select.button.pressed.disconnect(power_chosen)
 		power_select.enabled = enabled

@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bddxfhylm41gr"]
+
+[ext_resource type="Script" uid="uid://pbvp7huwedu0" path="res://Task/task_giver.gd" id="1_veu30"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dwbse"]
+radius = 221.75
+
+[sub_resource type="Animation" id="Animation_veu30"]
+resource_name = "HideText"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(3.0314336, 1),
+"update": 0,
+"values": [Vector2(-235, -203), Vector2(-235, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(2.5491207, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+
+[sub_resource type="Animation" id="Animation_owve7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Label:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-18, -20)]
+}
+
+[sub_resource type="Animation" id="Animation_rki8j"]
+resource_name = "ShowText"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Label:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.24148414, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Label:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(0.16493855, 1),
+"update": 0,
+"values": [Vector2(-235, 0), Vector2(-235, -203)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u67rt"]
+_data = {
+&"HideText": SubResource("Animation_veu30"),
+&"RESET": SubResource("Animation_owve7"),
+&"ShowText": SubResource("Animation_rki8j")
+}
+
+[node name="TaskGiver" type="Node2D" unique_id=1500701644]
+script = ExtResource("1_veu30")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1351713575]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2019623543]
+shape = SubResource("CircleShape2D_dwbse")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1016123363]
+libraries/ = SubResource("AnimationLibrary_u67rt")
+
+[node name="Control" type="Control" parent="." unique_id=675721861]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1033491543]
+layout_mode = 0
+offset_left = -18.0
+offset_top = -20.0
+offset_right = 452.0
+offset_bottom = 30.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 45
+text = "Press E to >???"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]

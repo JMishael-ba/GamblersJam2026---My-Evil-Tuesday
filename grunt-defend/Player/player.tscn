@@ -1173,6 +1173,9 @@ _data = {
 &"RESET": SubResource("Animation_1atlg")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhl08"]
+size = Vector2(160, 161)
+
 [node name="Player" type="CharacterBody2D" unique_id=1110578662]
 script = ExtResource("1_4ntmi")
 
@@ -1213,3 +1216,11 @@ libraries/ = SubResource("AnimationLibrary_fhl08")
 
 [node name="ShotgunAnimation" type="AnimationPlayer" parent="." unique_id=299657214]
 libraries/ = SubResource("AnimationLibrary_6su7r")
+
+[node name="TaskProximity" type="Area2D" parent="." unique_id=894357186]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TaskProximity" unique_id=82764708]
+position = Vector2(3, -2.5)
+shape = SubResource("RectangleShape2D_fhl08")

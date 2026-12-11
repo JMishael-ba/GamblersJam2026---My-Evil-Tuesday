@@ -19,10 +19,10 @@ func _process(_delta: float) -> void:
 	var seconds : String = str(int(expire_timer.time_left)%60)
 	if seconds.length() < 2:
 		seconds = "0" + seconds
-		#weird_space
-		timer.text = "EXPIRES IN " + minutes+":"+seconds[0] + " " + seconds[1]
-	else:
-		timer.text = "EXPIRES IN " + minutes+" :"+seconds
+		
+	timer.text = "EXPIRES IN " + minutes+":"+seconds
+	
+	timer.text = timer.text.replace("0", "0 ")
 
 func exit_task() -> void:
 	animation_player.play("Exit")

@@ -19,3 +19,6 @@ offset_top = 125.0
 offset_right = 168.0
 offset_bottom = 519.0
 theme_override_constants/separation = 100
+
+[node name="CompoundedTaskTimer" type="Timer" parent="." unique_id=243234122]
+wait_time = 0.5
