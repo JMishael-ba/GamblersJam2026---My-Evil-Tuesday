@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://b781w2gvk52e5"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_1nfn3"]
+
+[resource]
+script = ExtResource("1_1nfn3")
+minDistance = 200
+slipMulti = 15.0
+NPC_type = "Duelist"
+health = 100
+walkSpeed = 700
+metadata/_custom_type_script = "uid://dvetihsytb6dd"

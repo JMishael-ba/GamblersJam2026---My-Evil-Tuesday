@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://h7sy30qw3vdr"]
+
+[ext_resource type="PackedScene" uid="uid://dg58xxelsn5y" path="res://NPCs/gran_player.tscn" id="1_mpj8r"]
+[ext_resource type="Script" uid="uid://dgi8g30penud2" path="res://NPCs/Melee/melee_player.gd" id="2_2sgun"]
+
+[node name="MeleePlayer" unique_id=1952534449 instance=ExtResource("1_mpj8r")]
+rotation = 6.2831855
+script = ExtResource("2_2sgun")
+
+[node name="PathTimer" parent="." index="3" unique_id=1076338789]
+wait_time = 0.06
+
+[node name="Hands" parent="Arms" parent_id_path=PackedInt32Array(2053957168) index="0" unique_id=1018724573]
+position = Vector2(0.25387573, -0.43769836)
+offset = Vector2(558.55383, 69.38014)
