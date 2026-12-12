@@ -6,6 +6,7 @@ var player : Player
 var powers : Dictionary[PowersGlobal.PowerType, int]
 var power_up_screen : PowerUpScreen 
 var compounding_power_ups : int = 0
+
 #Tasks
 var tasks_failed : int = 0
 var game_win_time : float = 660
@@ -19,6 +20,7 @@ var removing_task_notif : bool = false
 var task_timers : Dictionary[TasksGlobal.Tasks, Timer]
 var upgrade_timer : Timer = Timer.new()
 var new_task_timer : Timer = Timer.new()
+var game_timer : Timer = Timer.new()
 
 const POWER_UP_UI = preload("uid://der783efht2jt")
 
@@ -30,6 +32,7 @@ signal RemovingNotification()
 func _ready() -> void:
 	get_tree().current_scene.add_child(upgrade_timer)
 	get_tree().current_scene.add_child(new_task_timer)
+	get_tree().current_scene.add_child(game_timer)
 	
 	upgrade_timer.one_shot = true
 	upgrade_timer.timeout.connect(call_upgrades.bind(false))
@@ -38,14 +41,18 @@ func _ready() -> void:
 	new_task_timer.one_shot = true
 	new_task_timer.timeout.connect(add_task.bind(false))
 	new_task_timer.start(task_time)
+	
+	game_timer.one_shot = true
+	#set to win connection
+	game_timer.start(game_win_time)
 
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate
 
 func call_upgrades(compounding : bool) -> void:
 	if (!compounding):
-		upgrade_timer.start(3)
-		
+		upgrade_timer.start(33)
+	
 	if (power_up_screen != null):
 		compounding_power_ups +=1
 		return

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bhtlvoo1aw7jd"]
 
 [ext_resource type="Script" uid="uid://boxasvnm7mo34" path="res://Task/task_notification.gd" id="1_l3ews"]
-[ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="2_bgvnm"]
+[ext_resource type="Texture2D" uid="uid://d12e3bte8a386" path="res://Sprites/Notification.png" id="2_l3ews"]
 
 [sub_resource type="Animation" id="Animation_b8gdb"]
 resource_name = "Enter"
@@ -67,43 +67,64 @@ script = ExtResource("1_l3ews")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1013575972]
 layout_mode = 0
-offset_right = 178.0
-offset_bottom = 78.0
-texture = ExtResource("2_bgvnm")
+offset_right = 227.0
+offset_bottom = 119.0
+texture = ExtResource("2_l3ews")
 expand_mode = 1
 
 [node name="TaskDescription" type="Label" parent="Background" unique_id=93881816]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 21.0
-offset_right = 167.0
-offset_bottom = 57.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 37.0
+offset_top = -16.0
+offset_right = -53.0
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.51007515, 0.51007515, 0.51007515, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 8
+text = "asdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdfasdf"
 vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Title" type="Label" parent="Background" unique_id=388777268]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 7.0
-offset_right = 76.0
-offset_bottom = 23.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.5
+offset_top = 28.0
+offset_right = 32.5
+offset_bottom = 44.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.51007515, 0.51007515, 0.51007515, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 12
 text = "URGENT!"
 
 [node name="Timer" type="Label" parent="Background" unique_id=1553238561]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 56.0
-offset_right = 41.0
-offset_bottom = 72.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.5
+offset_top = -37.0
+offset_right = 10.5
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.51007515, 0.51007515, 0.51007515, 1)
 theme_override_constants/shadow_offset_x = 1
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 10

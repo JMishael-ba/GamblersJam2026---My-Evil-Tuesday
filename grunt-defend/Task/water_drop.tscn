@@ -1,20 +1,6 @@
 [gd_scene format=3 uid="uid://bhnkrtq82hoxy"]
 
-[ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="1_jy4cb"]
-
-[sub_resource type="GDScript" id="GDScript_jy4cb"]
-script/source = "extends Control
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-"
+[ext_resource type="Texture2D" uid="uid://dg0en7puwi4o" path="res://Sprites/Water_Drop.png" id="1_jy4cb"]
 
 [node name="WaterDrop" type="Control" unique_id=71074190]
 layout_mode = 3
@@ -26,10 +12,10 @@ offset_bottom = -520.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.2, 0.2)
-script = SubResource("GDScript_jy4cb")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1007911181]
 layout_mode = 0
-offset_right = 128.0
-offset_bottom = 128.0
+offset_right = 192.0
+offset_bottom = 192.0
 texture = ExtResource("1_jy4cb")
+expand_mode = 1

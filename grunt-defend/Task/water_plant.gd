@@ -2,24 +2,27 @@ extends TaskMinigame
 
 #Constants
 const WATER_DROP = preload("uid://bhnkrtq82hoxy")
-const DROPLETS_REQUIRED : int = 2
+const DROPLETS_REQUIRED : int = 20
 const FINAL_STATE : int = 3
-const DROPLET_VELOCITY : int = 200
+const DROPLET_VELOCITY : int = 300
 
 #States
-var plant_states : Array[CompressedTexture2D]
+var plant_states : Array[CompressedTexture2D] = [
+	preload("uid://c3v2o4i0ygx55"),
+	preload("uid://danumq5ojxaun")
+]
 var state : int = 0
 var current_droplets : int = 0:
 	set(value):
 		current_droplets = value
-		print(value)
+		
 		if (value == DROPLETS_REQUIRED):
 			current_droplets = 0
 			state+=1
-			
 			if state == FINAL_STATE:
 				exit_game()
-				
+			else:
+				plant.texture = plant_states[state-1]
 var can_water : bool = true
 var droplets : Array[Control]
 
@@ -28,6 +31,7 @@ var droplets : Array[Control]
 @onready var droplet_range: Control = $DropletRange
 @onready var watering_can: TextureRect = $WateringCan
 @onready var droplet_interval: Timer = $DropletInterval
+@onready var plant: TextureRect = $Plant
 
 var droplet_range_rect : Rect2
 
@@ -41,7 +45,9 @@ func _process(delta: float) -> void:
 		droplet_interval.start()
 		spawn_droplet()
 		
-	watering_can.global_position = lerp(watering_can.global_position, get_global_mouse_position(), 0.05)
+	var final_position : Vector2 = get_global_mouse_position() - Vector2(watering_can.size.x, 0)
+	
+	watering_can.global_position = lerp(watering_can.global_position, final_position, 0.05)
 	droplet_range_rect = droplet_range.get_rect()
 	for droplet : Control in droplets:
 		droplet.position.y += DROPLET_VELOCITY*delta

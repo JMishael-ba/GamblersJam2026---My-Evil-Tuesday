@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 		seconds = "0" + seconds
 		
 	timer.text = "EXPIRES IN " + minutes+":"+seconds
-	
+
 	timer.text = timer.text.replace("0", "0 ")
 
 func exit_task() -> void:

@@ -16,7 +16,12 @@ var using_UI : bool = false:
 #Stats
 var acceleration : float = 400
 var deceleration : float = 400
-var health : int = 100
+var max_health : int = 100
+var health : int = 100:
+	set(value):
+		health = clamp(value, 0, max_health)
+		HealthUpdated.emit(value)
+		
 var stamina : float = 100:
 	set(value):
 		stamina = clamp(value, 0, 100)
@@ -25,6 +30,7 @@ var stamina_regen : bool = false
 var damage : int = 100
 
 signal OutOfUI()
+signal HealthUpdated(current_health : int)
 #Timers
 @onready var roll_timer: Timer = $RollTimer
 @onready var fire_rate: Timer = $FireRate

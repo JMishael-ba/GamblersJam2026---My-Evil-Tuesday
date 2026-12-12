@@ -1,6 +1,187 @@
 [gd_scene format=3 uid="uid://cb3h8jxjg6ajq"]
 
 [ext_resource type="Script" uid="uid://bcghfy5adhelu" path="res://Game_UI/game_ui.gd" id="1_8no6r"]
+[ext_resource type="Texture2D" uid="uid://s2laesxue5aj" path="res://Sprites/TimerBomb.png" id="2_1a3ex"]
+[ext_resource type="FontFile" uid="uid://3l8yvecoc4q3" path="res://DS-DIGIT.TTF" id="3_apryq"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8no6r"]
+load_path = "res://.godot/imported/Henchman Sprites_001.png-165c32d8d393ab019fdb8a05d4c42bd2.ctex"
+
+[sub_resource type="Animation" id="Animation_l48bp"]
+resource_name = "Critically_Damaged"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.4),
+"transitions": PackedFloat32Array(0.29730183, 0.43527532, 0.2973018, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.5, 0.5), Vector2(1.25, 1.25), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3),
+"transitions": PackedFloat32Array(0.21022417, 0.43527502, 0.17677675, 0.2871746, 0.27739242, 0.21022414, 0.2871746),
+"update": 0,
+"values": [Vector2(750, 381), Vector2(780.99994, 349.99997), Vector2(730, 346), Vector2(701, 339.00003), Vector2(740, 381), Vector2(718, 389), Vector2(750, 381)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(0.34151012, 0.3535534, 0.2253126, 1),
+"update": 0,
+"values": [-0.08726646, -0.2617994, 0.2617994, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_k1rsm"]
+resource_name = "Damaged"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(0.13869622, 4.9245768, 0.15932015, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 0.8), Vector2(1.1, 1.1), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(0.36602145, 0.25881627, 0.46651652, 1),
+"update": 0,
+"values": [-0.08726646, 0.17453292, -0.08726646, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_sx3ql"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.08726646]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(750, 381)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_62j1o"]
+_data = {
+&"Critically_Damaged": SubResource("Animation_l48bp"),
+&"Damaged": SubResource("Animation_k1rsm"),
+&"RESET": SubResource("Animation_sx3ql")
+}
+
+[sub_resource type="Animation" id="Animation_apryq"]
+resource_name = "Loop"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 1, 1.1, 1.2),
+"transitions": PackedFloat32Array(0.27739242, 0.31864017, 3.0314305, 1, 0.27739242, 0.31864017, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.6, 0.6), Vector2(1.1, 1.1), Vector2(1, 1), Vector2(1, 1), Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 1, 1.1, 1.2, 1.3),
+"transitions": PackedFloat32Array(0.24148414, 2.9281719, 0.35355353, 1, 0.48296815, 2.732081, 0.29730183, 1),
+"update": 0,
+"values": [0.0, 0.08726646259971647, -0.04363323129985824, 0.0, 0.0, -0.08726646259971647, 0.04363323129985824, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_e11th"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_l48bp"]
+_data = {
+&"Loop": SubResource("Animation_apryq"),
+&"RESET": SubResource("Animation_e11th")
+}
 
 [node name="GameUI" type="CanvasLayer" unique_id=45229074]
 script = ExtResource("1_8no6r")
@@ -18,7 +199,81 @@ theme_override_constants/separation = 50
 offset_top = 125.0
 offset_right = 168.0
 offset_bottom = 519.0
-theme_override_constants/separation = 100
+theme_override_constants/separation = 140
 
 [node name="CompoundedTaskTimer" type="Timer" parent="." unique_id=243234122]
 wait_time = 0.5
+
+[node name="HealthBarIcon" type="TextureRect" parent="." unique_id=1370406523]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -402.0
+offset_top = -267.0
+offset_right = -2.0012207
+offset_bottom = 133.00208
+grow_horizontal = 0
+grow_vertical = 0
+rotation = -0.08726646
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("CompressedTexture2D_8no6r")
+expand_mode = 1
+
+[node name="HealthLabel" type="Label" parent="HealthBarIcon" unique_id=761865337]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -7.0
+offset_right = 23.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8617063, 0.6002452, 0.29592177, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.5045887, 0.24182132, 0.09890812, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "10 0 0 /20 0 0"
+horizontal_alignment = 1
+
+[node name="HealthAnimator" type="AnimationPlayer" parent="HealthBarIcon" unique_id=1017677083]
+libraries/ = SubResource("AnimationLibrary_62j1o")
+
+[node name="TimerBomb" type="TextureRect" parent="." unique_id=1617169114]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -143.0
+offset_top = -119.0
+offset_right = 157.0
+offset_bottom = 181.0
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_1a3ex")
+expand_mode = 1
+
+[node name="Time" type="Label" parent="TimerBomb" unique_id=484981886]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -23.666672
+offset_bottom = 41.666656
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_apryq")
+theme_override_font_sizes/font_size = 64
+text = "11:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BombAnimator" type="AnimationPlayer" parent="TimerBomb" unique_id=1063334871]
+libraries/ = SubResource("AnimationLibrary_l48bp")

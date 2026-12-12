@@ -18,7 +18,7 @@ var task_info : Dictionary[Tasks, Dictionary] = {
 	Tasks.TicTacToe : {
 		"Description" : "I need to beat YOU in tic-tac-toe! THIS INSTANT!",
 		"Title": "Fail Tic-Tac-Toe!",
-		"Game" : preload("uid://b736ku01y2bp")
+		"Game" : preload("uid://c4wiise4juvrd")
 	},
 	Tasks.FeedTheCat : {
 		"Description" : "The evil cat is starving! She needs MEAT!",
