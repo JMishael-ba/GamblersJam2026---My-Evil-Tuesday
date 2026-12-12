@@ -1201,6 +1201,8 @@ wait_time = 0.8
 wait_time = 2.0
 
 [node name="ShotgunBlast" type="Area2D" parent="." unique_id=1284236689]
+collision_layer = 0
+collision_mask = 2
 monitoring = false
 monitorable = false
 
@@ -1213,3 +1215,5 @@ libraries/ = SubResource("AnimationLibrary_fhl08")
 
 [node name="ShotgunAnimation" type="AnimationPlayer" parent="." unique_id=299657214]
 libraries/ = SubResource("AnimationLibrary_6su7r")
+
+[connection signal="body_entered" from="ShotgunBlast" to="." method="when_gun_shoot_someone"]

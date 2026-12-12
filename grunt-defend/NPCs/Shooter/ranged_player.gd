@@ -22,23 +22,27 @@ const bullet = preload("res://NPCs/Shooter/Bullets/Bullet.tscn")
 func _ready() -> void:
 	#Statistics
 	destination = PlayerGlobal.player #it's a attacker so it goes to the player first
-	minDistance = 550
-	walkSpeed=200
-	spriteHands.rotation = -PI/2 #makes it so that the gun is pointed right, may change
+	minDistance = stats.minDistance
+	health = stats.health
+	damage = stats.damage
+	walkSpeed = stats.walkSpeed
+	cooldown = stats.cooldown
+	spriteBody.modulate = Color(0.372549, 0.619608, 0.627451, 1)
+	spriteArms.rotation = -PI/2 #makes it so that the gun is pointed right, may change
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	checkHealth()
-	if inRange:
-		if not inCooldown:
-			shootWeapon()
+	if inRange and not inCooldown: shootWeapon()
 		
 
 func shootWeapon():
 		var bullet_instance = bullet.instantiate()
-		#handAnim.play("Basic/Shoot")
+		handAnim.play("Ranged/Shoot")
+		await handAnim.animation_finished
 		get_tree().root.add_child(bullet_instance)
 		bullet_instance.global_position = point.global_position
 		bullet_instance.damage=damage
-		bullet_instance.rotation = spriteArms.rotation - PI/2
+		bullet_instance.rotation = spriteArms.rotation
 		setCooldown()
+		handAnim.play("Ranged/Idle")

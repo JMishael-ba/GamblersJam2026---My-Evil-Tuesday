@@ -168,7 +168,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_in728"]
-radius = 56.008926
+radius = 20.024984
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gw270"]
 atlas = ExtResource("3_tokvq")
@@ -609,6 +609,7 @@ animations = [{
 }]
 
 [node name="GranPlayer" type="CharacterBody2D" unique_id=1952534449]
+collision_layer = 2
 script = ExtResource("1_7qcie")
 
 [node name="Body" type="AnimatedSprite2D" parent="." unique_id=1992759293]
@@ -616,16 +617,15 @@ position = Vector2(-7.6293945e-06, -1)
 scale = Vector2(0.07324219, 0.07324219)
 sprite_frames = SubResource("SpriteFrames_t6gd5")
 animation = &"coolPlayer"
-frame_progress = 0.6190768
+frame_progress = 0.57199776
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612008665]
+position = Vector2(-3, 34)
 shape = SubResource("CircleShape2D_in728")
-disabled = true
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=247548345]
 avoidance_enabled = true
 radius = 352.97
-debug_enabled = true
 
 [node name="PathTimer" type="Timer" parent="." unique_id=1076338789]
 wait_time = 0.154

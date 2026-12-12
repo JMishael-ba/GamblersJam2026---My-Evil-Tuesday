@@ -46,7 +46,6 @@ func _ready() -> void:
 	shotgun_animation.play("Idle")
 	
 func _process(delta: float) -> void:
-	print(health)
 	if stamina_regen && stamina < 100:
 		stamina += delta*STAMINA_REGEN_SEC
 	
@@ -154,3 +153,10 @@ func set_animation(animation : String, speed : float) -> void:
 	player_animation.speed_scale = speed
 	if (!player_animation.current_animation == animation):
 		player_animation.play(animation)
+
+func when_gun_shoot_someone(body: Node2D) -> void:
+	print("HI")
+	print(body.name)
+	if body is GranPlayer:
+		print("HI2")
+		body.damageNPC(damage)

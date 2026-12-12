@@ -941,6 +941,9 @@ stats = null
 scale = Vector2(0.073, 0.073)
 frame_progress = 0.0
 
+[node name="CollisionShape2D" parent="." index="1" unique_id=1612008665]
+disabled = false
+
 [node name="PathTimer" parent="." index="3" unique_id=1076338789]
 wait_time = 0.06
 

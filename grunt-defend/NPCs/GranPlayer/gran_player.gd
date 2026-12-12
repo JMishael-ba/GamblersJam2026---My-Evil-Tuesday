@@ -121,6 +121,10 @@ func checkHealth():
 	if health <=0:
 		queue_free()
 
+func damageNPC(damage:int):
+	print("HI3")
+	health -= damage
+
 func damagePlayer():
 	PlayerGlobal.removePlayerHealth(damage)
 

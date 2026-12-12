@@ -18,7 +18,7 @@ scale = Vector2(0.033203125, 0.033203125)
 texture = ExtResource("1_jpfb1")
 
 [node name="Despawn" type="Timer" parent="." unique_id=2139116408]
-wait_time = 6.0
+wait_time = 2.0
 autostart = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

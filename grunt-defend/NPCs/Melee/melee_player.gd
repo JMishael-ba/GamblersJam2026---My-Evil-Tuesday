@@ -23,16 +23,19 @@ func _ready() -> void:
 	damage = stats.damage
 	walkSpeed = stats.walkSpeed
 	cooldown = stats.cooldown
+	spriteBody.modulate = Color(0.372549, 0.619608, 0.627451, 1)
+	
 	handAnim.play("Sword/Idle")
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	checkHealth()
-	if inRange and not inCooldown:
-		swingWeapon()
+	if inRange and not inCooldown: swingWeapon()
 
 func swingWeapon():
 	handAnim.play("Sword/Attack")
 	damagePlayer()
 	setCooldown()
+	await handAnim.animation_finished
+	handAnim.play("Sword/Idle")
 	
