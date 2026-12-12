@@ -26,3 +26,5 @@ func add_power(power : PowersGlobal.PowerType) -> void:
 		powers[power] = 1
 	else:
 		powers[power] += 1
+func removePlayerHealth(damage):
+	player.health-=damage

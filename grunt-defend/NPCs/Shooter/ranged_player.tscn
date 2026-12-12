@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qbfs63fcu25h"]
 
-[ext_resource type="PackedScene" uid="uid://dg58xxelsn5y" path="res://NPCs/gran_player.tscn" id="1_ig6ll"]
+[ext_resource type="PackedScene" uid="uid://dg58xxelsn5y" path="res://NPCs/GranPlayer/gran_player.tscn" id="1_ig6ll"]
 [ext_resource type="Script" uid="uid://cmqclhxkoc2to" path="res://NPCs/Shooter/ranged_player.gd" id="2_4off7"]
 
 [node name="RangedPlayer" unique_id=1952534449 instance=ExtResource("1_ig6ll")]

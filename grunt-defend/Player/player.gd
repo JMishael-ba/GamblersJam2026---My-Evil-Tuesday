@@ -46,6 +46,7 @@ func _ready() -> void:
 	shotgun_animation.play("Idle")
 	
 func _process(delta: float) -> void:
+	print(health)
 	if stamina_regen && stamina < 100:
 		stamina += delta*STAMINA_REGEN_SEC
 	

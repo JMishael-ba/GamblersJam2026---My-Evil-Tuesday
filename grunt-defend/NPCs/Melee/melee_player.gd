@@ -22,12 +22,17 @@ func _ready() -> void:
 	health = stats.health
 	damage = stats.damage
 	walkSpeed = stats.walkSpeed
-
+	cooldown = stats.cooldown
+	handAnim.play("Sword/Idle")
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	checkHealth()
-	if inRange:
+	if inRange and not inCooldown:
 		swingWeapon()
 
 func swingWeapon():
-	AnimPlayer.play("Basic/weaponSwing",0,2)
+	handAnim.play("Sword/Attack")
+	damagePlayer()
+	setCooldown()
+	

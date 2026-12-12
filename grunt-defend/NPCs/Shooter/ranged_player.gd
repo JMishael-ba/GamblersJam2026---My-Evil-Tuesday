@@ -12,11 +12,11 @@ Apply resources
 *Shooter (idk which type)
 	Shoots basic bullets/things that hurt when hit, kinda slow-medium speed, medium health
 '''
-@onready var cooldown = $Cooldown as Timer
+@export_category("Class Type")
+@export var stats: NPC_class
+
 @onready var point = $Arms/Marker2D as Marker2D
 const bullet = preload("res://NPCs/Shooter/Bullets/Bullet.tscn")
-
-var inCooldown = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -30,20 +30,15 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	checkHealth()
 	if inRange:
-		if inCooldown == false:
+		if not inCooldown:
 			shootWeapon()
-		else:
-			cooldown.start()
 		
 
 func shootWeapon():
 		var bullet_instance = bullet.instantiate()
-		AnimPlayer.play("Basic/Shoot")
+		#handAnim.play("Basic/Shoot")
 		get_tree().root.add_child(bullet_instance)
 		bullet_instance.global_position = point.global_position
+		bullet_instance.damage=damage
 		bullet_instance.rotation = spriteArms.rotation - PI/2
-		inCooldown=true
-
-
-func _on_cooldown_timeout() -> void:
-	inCooldown=false
+		setCooldown()

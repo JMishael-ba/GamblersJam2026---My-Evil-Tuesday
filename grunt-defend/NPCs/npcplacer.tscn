@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://4uulq2w2juha"]
+
+[ext_resource type="Script" uid="uid://dgisvw4h7ouvs" path="res://NPCs/npcplacer.gd" id="1_72aje"]
+
+[node name="NPCplacer" type="Node2D" unique_id=762276479 groups=["NPCspawn"]]
+script = ExtResource("1_72aje")
