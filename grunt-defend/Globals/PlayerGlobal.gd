@@ -74,17 +74,13 @@ func start_game() -> void:
 	game_timer.timeout.connect(game_won)
 	game_timer.start(game_win_time)
 	
-<<<<<<< HEAD
-
-=======
 	music = AudioStreamPlayer.new()
 	get_tree().current_scene.add_child(music)
 	music.bus = "Music"
 	music.stream = THE_PLAYER_S_DISS_TRACK
 	music.volume_db = -10
 	music.play()
-	
->>>>>>> audio
+
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate
 	
