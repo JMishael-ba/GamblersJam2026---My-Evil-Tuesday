@@ -4,22 +4,20 @@ extends Control
 @onready var animation_player: AnimationPlayer = $ColorRect/AnimationPlayer
 
 var scene_pack : Array[CompressedTexture2D] = [
-	preload("uid://dh1pfxghu185m"),
+	preload("uid://qyjho84ywprk"),
 	preload("uid://b1skm1rk3f7nx"),
 	preload("uid://bgcnyjqg3lnj0"),
-	preload("uid://qyjho84ywprk"),
+	preload("uid://dh1pfxghu185m"),
 	preload("uid://dusi5flaf4ioa")
 ]
 
 var index : int = 0
 var loading : bool = false
 
-const INTRO_SFX = preload("res://SFX/Bowser fart - Incredible GassyXd3.mp3")
-
 func _ready() -> void:
 	animation_player.play("Out")
-	AudioHandler.create_temporary_audio(self, INTRO_SFX, 0, 1, "Music")
 	scene.size = get_viewport_rect().size
+	scene.texture = scene_pack[index]
 
 func _process(_delta: float) -> void:
 	scene.size = get_viewport_rect().size

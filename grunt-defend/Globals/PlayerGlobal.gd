@@ -136,13 +136,14 @@ func add_task(compounded_task : bool) -> void:
 		new_task_timer.start(task_time)
 	
 func remove_task(task : TasksGlobal.Tasks) -> void:
-	if (!task_timers[task]): return
+	if (!task_timers.has(task)): return
 	task_timers[task].queue_free()
 	task_timers.erase(task)
 	current_tasks.erase(task)
 	RemoveNotifTask.emit(task, true)
 	
 func task_expired(task : TasksGlobal.Tasks) -> void:
+	if (!task_timers.has(task)): return
 	task_timers[task].queue_free()
 	task_timers.erase(task)
 	current_tasks.erase(task)
