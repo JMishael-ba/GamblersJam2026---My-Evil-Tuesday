@@ -141,6 +141,7 @@ func player_roll() -> void:
 			direction = Vector2.RIGHT
 			
 		roll_timer.start()
+		player_animation.play("Roll", -1, 3.2)
 		rolling = true
 		velocity = ROLL*direction
 	
@@ -180,6 +181,7 @@ func start_stamina_regen() -> void:
 	stamina_regen = true
 
 func update_animation(previous_magnitude : float) -> void:
+	if rolling: return
 	var current_magnitude : float = velocity.length()
 	if current_magnitude > previous_magnitude || current_magnitude+50 > MAX_SPEED:
 		var ratio : float = (current_magnitude/MAX_SPEED)+0.3
@@ -190,6 +192,7 @@ func update_animation(previous_magnitude : float) -> void:
 		set_animation("Idle", 1)
 	
 func set_animation(animation : String, speed : float) -> void:
+	if rolling: return
 	player_animation.speed_scale = speed
 	if (!player_animation.current_animation == animation):
 		player_animation.play(animation)

@@ -13,8 +13,8 @@ var compounding_power_ups : int = 0
 #Tasks
 var tasks_failed : int = 0
 var game_win_time : float = 660
-var task_time : float = 3.5
-var task_time_accelerate : float = 0.025
+var task_time : float = 40
+var task_time_accelerate : float = 0.02
 var current_tasks : Array[TasksGlobal.Tasks]
 var compounded_tasks : int = 0
 var removing_task_notif : bool = false
@@ -55,7 +55,7 @@ func reinitialize() -> void:
 	game_timer = Timer.new()
 	task_timers.clear()
 	current_tasks.clear()
-	task_time = 33
+	task_time = 40
 	
 func start_game() -> void:
 	get_tree().current_scene.add_child(upgrade_timer)
@@ -103,7 +103,6 @@ func add_power(power : PowersGlobal.PowerType) -> void:
 		powers[power] += 1
 
 func add_task(compounded_task : bool) -> void:
-	player.health -=50
 	if removing_task_notif:
 		await RemovingNotification
 		

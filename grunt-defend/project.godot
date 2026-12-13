@@ -25,6 +25,7 @@ PlayerGlobal="*uid://bop8o6mjy47p1"
 PowersGlobal="*uid://cjo674712cgbt"
 TasksGlobal="*uid://g4xfy7jd5eb7"
 SettingsGlobal="*uid://d2se3kp1ayobi"
+AudioHandler="*uid://cfg1nqerf804g"
 
 [display]
 
