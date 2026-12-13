@@ -14,7 +14,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.19999999, 0.5),
-"transitions": PackedFloat32Array(0.25881633, 1.5691682, 1),
+"transitions": PackedFloat32Array(0.26794347, 1.5691682, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.5, 1.5), Vector2(1e-05, 1e-05)]
 }
@@ -306,6 +306,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_gl7gw")
+power = null
 
 [node name="Image" type="TextureRect" parent="." unique_id=1096464054]
 layout_mode = 0
@@ -362,10 +363,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -8.0
-offset_right = -16.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 

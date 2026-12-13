@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cj6eoye3ku1yn"]
+
+[ext_resource type="Texture2D" uid="uid://eje04j0s8cxp" path="res://Sprites/cat/Meat.png" id="1_s1glc"]
+
+[node name="Meat" type="Control" unique_id=1623959068]
+layout_mode = 3
+anchor_right = 0.11111111
+anchor_bottom = 0.19907407
+offset_right = 132.0
+offset_bottom = 131.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=214391659]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 260.0
+texture = ExtResource("1_s1glc")
+expand_mode = 1

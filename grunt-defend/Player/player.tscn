@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c4jbnp02q5pfe" path="res://Sprites/Henchman_Idle.png" id="3_btcbx"]
 [ext_resource type="Texture2D" uid="uid://c2a4278eohkvy" path="res://Sprites/Shotgun_Fire.png" id="5_fhl08"]
 [ext_resource type="Texture2D" uid="uid://4biuj40cbtnf" path="res://Sprites/Shotgun_Idle.png" id="6_vtle1"]
+[ext_resource type="Texture2D" uid="uid://eul0qmgdxsk8" path="res://Sprites/GunFlash.png" id="7_vtle1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 73.82411
@@ -877,6 +878,42 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d0u6y"]
 size = Vector2(296, 150)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_t504k"]
+atlas = ExtResource("7_vtle1")
+region = Rect2(0, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kr18m"]
+atlas = ExtResource("7_vtle1")
+region = Rect2(1920, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1atlg"]
+atlas = ExtResource("7_vtle1")
+region = Rect2(3840, 0, 1920, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6su7r"]
+atlas = ExtResource("7_vtle1")
+region = Rect2(5760, 0, 1920, 1080)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vnrp7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t504k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kr18m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1atlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6su7r")
+}],
+"loop": 0,
+"name": &"Blast",
+"speed": 24.0
+}]
+
 [sub_resource type="Animation" id="Animation_4ntmi"]
 resource_name = "Decelerate"
 length = 1.6333
@@ -961,6 +998,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_gwnis"]
 length = 0.001
+step = 0.0333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1050,6 +1088,7 @@ _data = {
 [sub_resource type="Animation" id="Animation_t504k"]
 resource_name = "Idle"
 length = 0.7
+step = 0.0417
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -1085,6 +1124,30 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShotgunBlast/BlastShape/AnimatedSprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.075, 0.15, 0.225),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShotgunBlast/BlastShape/AnimatedSprite2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.1668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
 }
 
 [sub_resource type="Animation" id="Animation_kr18m"]
@@ -1165,6 +1228,30 @@ tracks/2/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ShotgunBlast/BlastShape/AnimatedSprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ShotgunBlast/BlastShape/AnimatedSprite2D:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6su7r"]
 _data = {
@@ -1172,6 +1259,9 @@ _data = {
 &"Idle": SubResource("Animation_kr18m"),
 &"RESET": SubResource("Animation_1atlg")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fhl08"]
+size = Vector2(160, 161)
 
 [node name="Player" type="CharacterBody2D" unique_id=1110578662]
 script = ExtResource("1_4ntmi")
@@ -1201,8 +1291,6 @@ wait_time = 0.8
 wait_time = 2.0
 
 [node name="ShotgunBlast" type="Area2D" parent="." unique_id=1284236689]
-collision_layer = 0
-collision_mask = 2
 monitoring = false
 monitorable = false
 
@@ -1210,10 +1298,23 @@ monitorable = false
 position = Vector2(148, 0)
 shape = SubResource("RectangleShape2D_d0u6y")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ShotgunBlast/BlastShape" unique_id=1801264721]
+visible = false
+position = Vector2(56.999992, -14)
+scale = Vector2(0.15052085, 0.18333334)
+sprite_frames = SubResource("SpriteFrames_vnrp7")
+animation = &"Blast"
+
 [node name="PlayerAnimation" type="AnimationPlayer" parent="." unique_id=1579854031]
 libraries/ = SubResource("AnimationLibrary_fhl08")
 
 [node name="ShotgunAnimation" type="AnimationPlayer" parent="." unique_id=299657214]
 libraries/ = SubResource("AnimationLibrary_6su7r")
 
-[connection signal="body_entered" from="ShotgunBlast" to="." method="when_gun_shoot_someone"]
+[node name="TaskProximity" type="Area2D" parent="." unique_id=894357186]
+collision_layer = 128
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TaskProximity" unique_id=82764708]
+position = Vector2(3, -2.5)
+shape = SubResource("RectangleShape2D_fhl08")

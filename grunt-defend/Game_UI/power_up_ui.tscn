@@ -6,13 +6,16 @@
 script = ExtResource("1_qjj53")
 
 [node name="Color" type="ColorRect" parent="." unique_id=1398079007]
-offset_right = 1152.0
-offset_bottom = 648.0
-color = Color(0.09019608, 0.09019608, 0.09019608, 0.1254902)
+modulate = Color(1, 1, 1, 0)
+offset_right = 1768.0
+offset_bottom = 1092.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.39607844)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=545288998]
 offset_right = 1088.0
 offset_bottom = 584.0
+mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=565349568]
 layout_mode = 2

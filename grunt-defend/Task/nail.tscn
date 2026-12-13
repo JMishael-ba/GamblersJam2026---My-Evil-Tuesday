@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dibakf6rp4hu"]
+
+[ext_resource type="Script" uid="uid://63ntr37ct7cd" path="res://Task/nail.gd" id="1_cnj3d"]
+[ext_resource type="Texture2D" uid="uid://m0306m5clttj" path="res://Sprites/nailclipping/Nail.png" id="2_1pwl8"]
+
+[node name="Nail" type="Control" unique_id=432402723]
+layout_mode = 3
+anchor_right = 0.033854168
+anchor_bottom = 0.054012347
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = ExtResource("1_cnj3d")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1242434415]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_1pwl8")
+expand_mode = 1

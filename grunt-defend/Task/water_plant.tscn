@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://b736ku01y2bp"]
+
+[ext_resource type="Script" uid="uid://dt7p2yw555msm" path="res://Task/water_plant.gd" id="1_813n3"]
+[ext_resource type="Texture2D" uid="uid://fs6orf2xsrdl" path="res://Sprites/Watering_Can.png" id="2_t3vle"]
+[ext_resource type="Texture2D" uid="uid://bb3gp1smsjvtd" path="res://Sprites/Plant_Evil_1.png" id="3_luwru"]
+
+[node name="WaterPlant" type="Control" unique_id=963519213]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_813n3")
+
+[node name="Plant" type="TextureRect" parent="." unique_id=2013884307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -320.0
+offset_right = 320.0
+offset_bottom = 320.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_luwru")
+expand_mode = 1
+
+[node name="WateringCan" type="TextureRect" parent="." unique_id=1479145925]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 260.0
+texture = ExtResource("2_t3vle")
+expand_mode = 1
+
+[node name="DropletSpawnPoints" type="Control" parent="WateringCan" unique_id=638736165]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -19.077446
+offset_top = -68.71442
+offset_right = -11.554443
+offset_bottom = 27.971985
+grow_vertical = 0
+rotation = -0.48049572
+
+[node name="DropletRange" type="Control" parent="." unique_id=2121147793]
+anchors_preset = 0
+offset_left = 437.0
+offset_top = 407.0
+offset_right = 720.0
+offset_bottom = 462.0
+
+[node name="DropletInterval" type="Timer" parent="." unique_id=1596277019]
+wait_time = 0.05
+one_shot = true

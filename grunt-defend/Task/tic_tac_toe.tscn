@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://c4wiise4juvrd"]
+
+[ext_resource type="PackedScene" uid="uid://clrmikw0a26hk" path="res://Task/task_minigame.tscn" id="1_pqlma"]
+[ext_resource type="Texture2D" uid="uid://dbrf6w2rl7pj2" path="res://Sprites/TicTacToePaper.png" id="2_2lfek"]
+[ext_resource type="Script" uid="uid://bwf5lhaw5cgf0" path="res://Task/tic_tac_toe.gd" id="2_hguq3"]
+[ext_resource type="Script" uid="uid://csyung6hmpt15" path="res://Task/tictactoebutton.gd" id="4_hjef0"]
+[ext_resource type="Texture2D" uid="uid://cq8v8l4pmjpxt" path="res://Sprites/GruntPencil.png" id="4_tsvvl"]
+
+[node name="TicTacToe" unique_id=2028976991 instance=ExtResource("1_pqlma")]
+script = ExtResource("2_hguq3")
+task_type = 1
+
+[node name="Paper" type="TextureRect" parent="." index="0" unique_id=1643184448]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("2_2lfek")
+expand_mode = 1
+
+[node name="Button0_0" type="TextureButton" parent="Paper" index="0" unique_id=494779491]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 100.0
+offset_right = 151.0
+offset_bottom = 170.0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+
+[node name="Button0_1" type="TextureButton" parent="Paper" index="1" unique_id=1431000096]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_top = 100.0
+offset_right = 35.0
+offset_bottom = 170.0
+grow_horizontal = 2
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+x_position = 1
+
+[node name="Button0_2" type="TextureButton" parent="Paper" index="2" unique_id=1374809833]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 100.0
+offset_right = -90.0
+offset_bottom = 170.0
+grow_horizontal = 0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+x_position = 2
+
+[node name="Button1_0" type="TextureButton" parent="Paper" index="3" unique_id=2062864321]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 170.0
+offset_right = 151.0
+offset_bottom = 240.0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+y_position = 1
+
+[node name="Button1_1" type="TextureButton" parent="Paper" index="4" unique_id=1645663919]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_top = 170.0
+offset_right = 35.0
+offset_bottom = 240.0
+grow_horizontal = 2
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+x_position = 1
+y_position = 1
+
+[node name="Button1_2" type="TextureButton" parent="Paper" index="5" unique_id=952665194]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 170.0
+offset_right = -90.0
+offset_bottom = 240.0
+grow_horizontal = 0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+x_position = 2
+y_position = 1
+
+[node name="Button2_0" type="TextureButton" parent="Paper" index="6" unique_id=1801296601]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 240.0
+offset_right = 151.0
+offset_bottom = 310.0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+y_position = 2
+
+[node name="Button2_1" type="TextureButton" parent="Paper" index="7" unique_id=381403874]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -35.0
+offset_top = 240.0
+offset_right = 35.0
+offset_bottom = 310.0
+grow_horizontal = 2
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+x_position = 1
+y_position = 2
+
+[node name="Button2_2" type="TextureButton" parent="Paper" index="8" unique_id=1315996301]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_top = 240.0
+offset_right = -90.0
+offset_bottom = 310.0
+grow_horizontal = 0
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("4_hjef0")
+x_position = 2
+y_position = 2
+
+[node name="GruntPencil" type="TextureRect" parent="." index="1" unique_id=725074003]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("4_tsvvl")
+expand_mode = 1
+
+[node name="TurnTimer" type="Timer" parent="." index="2" unique_id=676762524]
+wait_time = 0.25

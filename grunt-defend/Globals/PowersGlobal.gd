@@ -17,12 +17,12 @@ var power_info : Dictionary[PowerType, Dictionary] = {
 	},
 	PowerType.HigherCaliber : {
 		"Description" : "Your bullets deal 1.1x more damage",
-		"Icon" : preload("uid://ckhx41j1wrbw5"),
+		"Icon" : preload("uid://cxncf504tbbkv"),
 		"Name" : "Higher Caliber"
 	},
 	PowerType.TriggerHappy : {
 		"Description" : "You fire your shotgun 1.2x faster",
-		"Icon" : preload("uid://ckhx41j1wrbw5"),
+		"Icon" : preload("res://Sprites/TriggerHappy.png"),
 		"Name" : "Trigger Happy"
 	},
 	PowerType.Vegetables : {
@@ -37,7 +37,7 @@ var power_info : Dictionary[PowerType, Dictionary] = {
 	},
 	PowerType.SlimBarrel : {
 		"Description" : "Your shotgun range is 1.1x longer",
-		"Icon" : preload("uid://ckhx41j1wrbw5"),
+		"Icon" : preload("res://Sprites/SlimBarrel.png"),
 		"Name" : "Slim Barrel"
 	},
 }
