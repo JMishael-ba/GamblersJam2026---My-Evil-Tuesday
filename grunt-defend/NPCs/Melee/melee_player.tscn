@@ -1079,7 +1079,6 @@ stats = null
 [node name="Body" parent="." index="0" unique_id=1992759293]
 scale = Vector2(0.073, 0.073)
 sprite_frames = SubResource("SpriteFrames_t6gd5")
-animation = &"coolPlayer"
 
 [node name="PathTimer" parent="." index="3" unique_id=1076338789]
 wait_time = 0.06

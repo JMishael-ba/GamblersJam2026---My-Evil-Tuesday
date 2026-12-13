@@ -7,31 +7,30 @@ extends CharacterBody2D
 @export var slipMulti: float = 1 ##the lower the slipperier
 
 @export_category("Stats")
-@export var NPC_type : String##which type are they
 @export var health: int = 3 ##How many hits till it goes away
 @export var damage:int = 10 ##Damage to player
 @export var walkSpeed: int = 200 ##Base speed, Varies it's walkspeed from 0.8x till 2x multiplier. If it moves too fast then it bounces when it reaches
 @export var cooldown: float =  1##How long till their next attack
 
-@onready var collisionShape := $CollisionShape2D as CollisionShape2D
-@onready var navAgent := $NavigationAgent2D as NavigationAgent2D
-@onready var timepath := $PathTimer as Timer
-@onready var downTime := $Downtime as Timer
-@onready var timeTillGone := $TimeTillGone as Timer
+@onready var collisionShape := $CollisionShape2D 
+@onready var navAgent := $NavigationAgent2D 
+@onready var timepath := $PathTimer 
+@onready var downTime := $Downtime 
+@onready var timeTillGone := $TimeTillGone 
 
 
-@onready var spriteBody := $Body as AnimatedSprite2D
-@onready var spriteArms := $Arms as Node2D
-@onready var spriteHands := $Arms/Hands as AnimatedSprite2D
-@onready var handAnim := $HandAnimate as AnimationPlayer
-@onready var bodyAnim := $BodyAnimate as AnimationPlayer
+@onready var spriteBody := $Body 
+@onready var spriteArms := $Arms 
+@onready var spriteHands := $Arms/Hands
+@onready var handAnim := $HandAnimate 
+@onready var bodyAnim := $BodyAnimate 
 
 #@onready var entity_sfx = $EntitySFX 
 
 var inRange = false
 var isAlive = true
 var inCooldown = false #turn to true every attack
-var disMulti = randf_range(0.7,0.9)
+var disMulti = randf_range(0.8,0.9)
 var speedMulti = randf_range(0.70,2)
 
 func _ready() -> void:
@@ -63,11 +62,12 @@ func _physics_process(delta: float) -> void:
 			velocity = velocity.normalized()*min(velocity.length(), walkSpeed)
 			if (velocity.length() < previous_magnitude):
 				velocity -= velocity.normalized()*delta*slipMulti*lineToDestination
-		elif lineToDestination < (minDistance*disMulti): #if your closer than minimum distance, run away
+		elif lineToDestination < minDistance: #if your closer than minimum distance, slow
 			inRange=true
 			velocity -= velocity.normalized()*delta*slipMulti*lineToDestination*2
 			if velocity.length() < 200:
 				velocity = Vector2.ZERO
+
 		update_animation(previous_magnitude)
 	'''
 	if next_velocity != Vector2.ZERO:
@@ -122,8 +122,10 @@ func update_animation(moving : bool) -> void:
 		
 	animation_player.play(next_animation, 0, animation_speed)
 '''
-func damageNPC(damage:int):
-	health -= damage
+
+func damageNPC(damaged:int):
+	print("hit")
+	health -= damaged
 
 func damagePlayer():
 	PlayerGlobal.removePlayerHealth(damage)
@@ -134,7 +136,6 @@ func checkHealth():
 
 func showDeath():
 	isAlive=false
-	var x=600
 	handAnim.play("Death", -1, timeTillGone.wait_time)
 	bodyAnim.play("Death", -1, timeTillGone.wait_time)
 	destination=null

@@ -7,7 +7,7 @@ class_name NPC_class
 
 @export_category("Stats")
 @export var NPC_type : String = "Nan"##which type are they
-@export var Tier_level: int = 1##for the user's sake, so they know how difficult this should be
+@export var Tier_level: int = 1##for the user's sake, so they know how difficult this should be. i.e(Tier 1: dmg, Tier 2: dmg * 1.5, Tier 3: dmg *1.5 *1.5 *1.5 *1.5, Tier 4: dmg * 1.5 * 1.5 * 1.5 * 1.5 * 1.5 * 1.5 * 1.5
 @export var health: int = 3 ##How many hits till it goes away
 @export var damage:int = 10 ##Damage to player
 @export var walkSpeed: int = 200 ##Base speed, Varies it's walkspeed from 0.8x till 2x multiplier. If it moves too fast then it bounces when it reaches

@@ -4,6 +4,9 @@
 
 [resource]
 script = ExtResource("1_mvssh")
-minDistance = 500
+minDistance = 800
 NPC_type = "Slingshot Kid"
+health = 100
+damage = 2
+cooldown = 5.0
 metadata/_custom_type_script = "uid://dvetihsytb6dd"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://bln5gfnm2trq5"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_444tw"]
+
+[resource]
+script = ExtResource("1_444tw")
+minDistance = 200
+NPC_type = "Metal Pipe Kid"
+Tier_level = 4
+health = 1139
+damage = 5
+walkSpeed = 350
+cooldown = 4.0
+bodyColorOverlay = Color(0, 0.48235294, 0.5882353, 1)
+armColorOverlay = Color(0.95, 0.456, 2.574, 1)
+metadata/_custom_type_script = "uid://dvetihsytb6dd"

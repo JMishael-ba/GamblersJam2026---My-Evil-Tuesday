@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bb3gp1smsjvtd" path="res://Sprites/Plant_Evil_1.png" id="4_gbfbk"]
 [ext_resource type="PackedScene" uid="uid://bddxfhylm41gr" path="res://Task/task_giver.tscn" id="5_036b0"]
 [ext_resource type="Texture2D" uid="uid://dbrf6w2rl7pj2" path="res://Sprites/TicTacToePaper.png" id="5_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://4uulq2w2juha" path="res://NPCs/npcplacer.tscn" id="9_ioo17"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pkg7o"]
 size = Vector2(999, 373)
@@ -16,16 +17,22 @@ size = Vector2(999, 373)
 size = Vector2(1019, 412)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ioo17"]
-size = Vector2(2964, 420.5)
+size = Vector2(2964, 1444)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wse8f"]
-size = Vector2(3133, 1000)
+size = Vector2(6505, 1000)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ic0uy"]
-size = Vector2(998, 1106)
+size = Vector2(2146, 1106)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k3n1d"]
-size = Vector2(156, 930)
+size = Vector2(156, 1856)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ioo17"]
+vertices = PackedVector2Array(-1718.5234, 628.03906, -1738.1797, 1029.0391, -2232.5625, 739.7578, -1571.5469, -112.25, -1595.4531, -33.851563, -2473.4297, -16.25, -2404.461, -322.79688, -2272.6484, -612.1875, -2066.2813, -816.59375, -1689.9297, -980.9922, -2400.4375, 434.60938, -2478.0469, 10.671875, -1594.2422, -13.8125, -1560.4297, 57.671875, -1498.3672, -162.82813, 1294.8672, -973.0078, -1362.4219, -170.32031, -1295.6406, -55.0625, 1516.6484, -539.3203, 1584.8906, -301.96094, 1562.1563, -3.5234375, 1276.5625, 626.9531, 246.92969, 619.9297, -672.10156, 623.96094, -1430.8906, 113.953125, -1310.8203, 58.789063, 789, 1898, -1510.9063, 1898, -1504.0938, 1161.9922, -666.6172, 1161.8438, 789, 1058, 250.07031, 1058)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 4, 5, 6, 7, 8, 9), PackedInt32Array(2, 10, 11, 12, 13, 0), PackedInt32Array(14, 3, 9), PackedInt32Array(14, 9, 15, 16), PackedInt32Array(17, 16, 15, 18, 19, 20, 21, 22), PackedInt32Array(23, 0, 13, 24), PackedInt32Array(23, 24, 25), PackedInt32Array(26, 27, 28, 29), PackedInt32Array(30, 26, 29, 31), PackedInt32Array(31, 29, 23, 22), PackedInt32Array(17, 22, 23, 25)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2072, -825, -1692, -991, 1301, -983, 1526, -543, 1595, -303, 1572, -1, 1283, 637, 257, 630, 260, 1048, 799, 1048, 799, 1908, -1521, 1908, -1514, 1152, -676.7158, 1151.8428, -682, 634, -1709, 638, -1729, 1046, -2240, 747, -2410, 438, -2490, 1, -1588, -24, -1553, 50, -1431, 103, -1320, 52, -1306, -53, -1368, -160, -1495, -153, -1563, -106, -1588, -24, -2486, -6, -2414, -326, -2281, -618)])
+source_geometry_mode = 2
 
 [node name="World" type="Node2D" unique_id=1005280485]
 
@@ -103,38 +110,56 @@ shape = SubResource("RectangleShape2D_gbfbk")
 [node name="Border3" type="StaticBody2D" parent="Borders" unique_id=1633836495]
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/Border3" unique_id=1795208716]
-polygon = PackedVector2Array(-1701, -1080, -1825, -1053, -1993, -970, -2118, -871, -2228, -756, -2284, -682, -2325, -627, -2366, -544, -2401, -457, -2426, -367, -2456, -256, -2475, -108, -2481, 70, -2465, 251, -2402, 440, -2324, 608, -2236, 756, -2148, 854, -2015, 961, -1874, 1028, -1781, 1053, -1701, 1064, -1695, 1338, -2931, 1264, -2834, -1144, -1699, -1180)
+polygon = PackedVector2Array(-1701, -1080, -1825, -1053, -1993, -970, -2118, -871, -2228, -756, -2284, -682, -2325, -627, -2366, -544, -2401, -457, -2426, -367, -2456, -256, -2475, -108, -2481, 70, -2465, 251, -2402, 440, -2324, 608, -2236, 756, -2148, 854, -2015, 961, -1874, 1028, -1781, 1053, -1690, 1087, -1681, 2083, -3543, 2061, -3519, -2510, -1716, -2510)
 
 [node name="Border4" type="StaticBody2D" parent="Borders" unique_id=1457890987]
 position = Vector2(764, 913.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border4" unique_id=647781307]
-position = Vector2(-980, -2202.75)
+position = Vector2(-980, -2714.5)
 shape = SubResource("RectangleShape2D_ioo17")
 
 [node name="Border5" type="StaticBody2D" parent="Borders" unique_id=118792018]
 position = Vector2(764, 913.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border5" unique_id=1791507632]
-position = Vector2(-784.5, 1503.5)
+position = Vector2(-1054.5, 1503.5)
 shape = SubResource("RectangleShape2D_wse8f")
 
 [node name="Border6" type="StaticBody2D" parent="Borders" unique_id=1402682041]
 position = Vector2(764, 913.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border6" unique_id=69613368]
-position = Vector2(548, 552.5)
+position = Vector2(1122, 552.5)
 shape = SubResource("RectangleShape2D_ic0uy")
 
 [node name="Border7" type="StaticBody2D" parent="Borders" unique_id=114130606]
 position = Vector2(764, 913.5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border7" unique_id=158476937]
-position = Vector2(-2360, 616.5)
+position = Vector2(-2360, 1079.5)
 shape = SubResource("RectangleShape2D_k3n1d")
 
 [node name="Border8" type="StaticBody2D" parent="Borders" unique_id=1096925181]
 position = Vector2(764, 913.5)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/Border8" unique_id=45781929]
-polygon = PackedVector2Array(719, -570.5, 776, -717.5, 818, -871.5, 836, -984.5, 844, -1065.5, 839, -1187.5, 834, -1285.5, 811, -1455.5, 765, -1561.5, 718, -1658.5, 678, -1746.5, 586, -1858.5, 501, -1995.5, 497, -2284.5, 1794, -2286.5, 1834, -10.5, 494, 3.5, 495, -244.5, 590, -357.5, 669, -475.5)
+polygon = PackedVector2Array(719, -570.5, 776, -717.5, 818, -871.5, 836, -984.5, 844, -1065.5, 839, -1187.5, 834, -1285.5, 811, -1455.5, 765, -1561.5, 718, -1658.5, 678, -1746.5, 586, -1858.5, 501, -1995.5, 513, -3450.5, 2175, -3416.5, 2221, -5.5, 494, 3.5, 495, -244.5, 590, -357.5, 669, -475.5)
+
+[node name="Spawns" type="Node" parent="." unique_id=693267243]
+
+[node name="NPCplacer4" parent="Spawns" unique_id=376279879 instance=ExtResource("9_ioo17")]
+position = Vector2(-953, 1671)
+
+[node name="NPCplacer2" parent="Spawns" unique_id=1371955131 instance=ExtResource("9_ioo17")]
+position = Vector2(-566, -651)
+
+[node name="NPCplacer" parent="Spawns" unique_id=762276479 instance=ExtResource("9_ioo17")]
+position = Vector2(-1975, -452)
+
+[node name="NPCplacer3" parent="Spawns" unique_id=690919555 instance=ExtResource("9_ioo17")]
+position = Vector2(964, -606)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1118503629]
+visible = false
+navigation_polygon = SubResource("NavigationPolygon_ioo17")

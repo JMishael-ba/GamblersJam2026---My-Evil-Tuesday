@@ -1264,6 +1264,7 @@ _data = {
 size = Vector2(160, 161)
 
 [node name="Player" type="CharacterBody2D" unique_id=1110578662]
+collision_layer = 4
 script = ExtResource("1_4ntmi")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1417212515]
@@ -1291,6 +1292,8 @@ wait_time = 0.8
 wait_time = 2.0
 
 [node name="ShotgunBlast" type="Area2D" parent="." unique_id=1284236689]
+collision_layer = 2
+collision_mask = 2
 monitoring = false
 monitorable = false
 
@@ -1318,3 +1321,6 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TaskProximity" unique_id=82764708]
 position = Vector2(3, -2.5)
 shape = SubResource("RectangleShape2D_fhl08")
+
+[connection signal="area_entered" from="ShotgunBlast" to="." method="_on_shotgun_blast_area_entered"]
+[connection signal="body_entered" from="ShotgunBlast" to="." method="when_gun_shoot_someone"]

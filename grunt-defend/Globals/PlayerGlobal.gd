@@ -45,9 +45,14 @@ func _ready() -> void:
 	game_timer.one_shot = true
 	#set to win connection
 	game_timer.start(game_win_time)
+	
 
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate
+
+func removePlayerHealth(damage):
+	if player.rolling == false:
+		player.health-=damage
 
 func call_upgrades() -> void:
 	compounding_power_ups +=1

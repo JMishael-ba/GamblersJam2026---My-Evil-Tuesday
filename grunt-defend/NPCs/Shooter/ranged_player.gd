@@ -12,11 +12,13 @@ Apply resources
 *Shooter (idk which type)
 	Shoots basic bullets/things that hurt when hit, kinda slow-medium speed, medium health
 '''
+
 @export_category("Class Type")
 @export var stats: NPC_class
 
-@onready var point = $Arms/Marker2D as Marker2D
+@onready var point = $Arms/Marker2D 
 const bullet = preload("res://NPCs/Shooter/Bullets/Bullet.tscn")
+var bulletColor:Color
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,7 +30,7 @@ func _ready() -> void:
 	walkSpeed = stats.walkSpeed
 	cooldown = stats.cooldown
 	spriteBody.modulate = stats.bodyColorOverlay
-	spriteArms.modulate = stats.armColorOverlay
+	bulletColor = stats.armColorOverlay
 	spriteArms.rotation = -PI/2 #makes it so that the gun is pointed right, may change
 	
 	handAnim.play("Idle")
@@ -47,15 +49,10 @@ func shootWeapon():
 			handAnim.play_section_with_markers("Attack","It Flies","")
 			get_tree().root.add_child(bullet_instance)
 			bullet_instance.global_position = point.global_position
+			bullet_instance.bulletSpeed=(walkSpeed/2)*10
 			bullet_instance.damage=damage
 			bullet_instance.rotation = spriteArms.rotation
 		await handAnim.animation_finished
 		handAnim.play("Idle")
-#
-#func didAnimationReach(sec:float, AnimPlayer:AnimationPlayer):
-	#if AnimPlayer.current_animation_position == sec:
-		#animationReached.emit
-#
-#signal animationReached()
 	
 	

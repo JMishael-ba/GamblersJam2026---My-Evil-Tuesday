@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://cvfxt5qii0ixi"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_3sk4k"]
+
+[resource]
+script = ExtResource("1_3sk4k")
+NPC_type = "CardBoard Kid"
+Tier_level = 2
+health = 225
+damage = 1
+walkSpeed = 450
+cooldown = 3.5
+bodyColorOverlay = Color(1.498, 0.795, 0, 1)
+armColorOverlay = Color(2.281, 0.575, 0, 1)
+metadata/_custom_type_script = "uid://dvetihsytb6dd"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://mnpj0ymmie3w"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_c32my"]
+
+[resource]
+script = ExtResource("1_c32my")
+minDistance = 350
+NPC_type = "Plastic Pipe Kid"
+Tier_level = 3
+health = 506
+damage = 2
+walkSpeed = 425
+cooldown = 3.0
+bodyColorOverlay = Color(1.097, 2.259, 2.065, 1)
+armColorOverlay = Color(13.469, 4.877, 15.089, 1)
+metadata/_custom_type_script = "uid://dvetihsytb6dd"

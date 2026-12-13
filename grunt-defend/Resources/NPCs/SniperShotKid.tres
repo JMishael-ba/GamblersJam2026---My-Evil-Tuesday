@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://b0m63o6e37mus"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_lohk1"]
+
+[resource]
+script = ExtResource("1_lohk1")
+minDistance = 1400
+NPC_type = "Slingshot Kid"
+Tier_level = 4
+health = 100
+damage = 25
+walkSpeed = 1000
+cooldown = 20.0
+bodyColorOverlay = Color(0.043137256, 0.03137255, 0.2784314, 1)
+metadata/_custom_type_script = "uid://dvetihsytb6dd"
