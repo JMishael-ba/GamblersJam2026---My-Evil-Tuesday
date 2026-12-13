@@ -2,6 +2,9 @@ extends Node
 
 var player : Player
 
+#Load Cigar Images
+var cigar_images : Array[CompressedTexture2D]
+
 #Powers
 var powers : Dictionary[PowersGlobal.PowerType, int]
 var power_up_screen : PowerUpScreen 
@@ -10,8 +13,8 @@ var compounding_power_ups : int = 0
 #Tasks
 var tasks_failed : int = 0
 var game_win_time : float = 660
-var task_time : float = 1
-var task_time_accelerate : float = 0.05
+var task_time : float = 40
+var task_time_accelerate : float = 0.02
 var current_tasks : Array[TasksGlobal.Tasks]
 var compounded_tasks : int = 0
 var removing_task_notif : bool = false
@@ -21,15 +24,40 @@ var task_timers : Dictionary[TasksGlobal.Tasks, Timer]
 var upgrade_timer : Timer = Timer.new()
 var new_task_timer : Timer = Timer.new()
 var game_timer : Timer = Timer.new()
+var music : AudioStreamPlayer
 
 const POWER_UP_UI = preload("uid://der783efht2jt")
+const THE_PLAYER_S_DISS_TRACK = preload("uid://dq04nrv7ejl6x")
 
 signal AddNotifTask(task : TasksGlobal.Tasks)
 signal RemoveNotifTask(task : TasksGlobal.Tasks, succeeded : bool)
 signal PowerAdded(power : PowersGlobal.PowerType)
 signal RemovingNotification()
+signal GameWon()
 
 func _ready() -> void:
+	var directory : DirAccess = DirAccess.open("res://Sprites/cigarette_sprites/")
+	
+	if (!directory):
+		push_warning("Room data could not be loaded!")
+		return
+	
+	directory.list_dir_begin()
+	
+	for file : String in directory.get_files():
+		if (file.contains(".import")): continue
+		var cigar_sprite : CompressedTexture2D = load(directory.get_current_dir() + "/" + file)
+		cigar_images.append(cigar_sprite)
+
+func reinitialize() -> void:
+	upgrade_timer = Timer.new()
+	new_task_timer = Timer.new()
+	game_timer = Timer.new()
+	task_timers.clear()
+	current_tasks.clear()
+	task_time = 40
+	
+func start_game() -> void:
 	get_tree().current_scene.add_child(upgrade_timer)
 	get_tree().current_scene.add_child(new_task_timer)
 	get_tree().current_scene.add_child(game_timer)
@@ -43,12 +71,25 @@ func _ready() -> void:
 	new_task_timer.start(task_time)
 	
 	game_timer.one_shot = true
-	#set to win connection
+	game_timer.timeout.connect(game_won)
 	game_timer.start(game_win_time)
 	
+<<<<<<< HEAD
 
+=======
+	music = AudioStreamPlayer.new()
+	get_tree().current_scene.add_child(music)
+	music.bus = "Music"
+	music.stream = THE_PLAYER_S_DISS_TRACK
+	music.volume_db = -10
+	music.play()
+	
+>>>>>>> audio
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate
+	
+	if music:
+		music.pitch_scale = 1.5 - (game_timer.time_left/game_win_time)*0.5
 
 func removePlayerHealth(damage):
 	if player.rolling == false:
@@ -103,14 +144,20 @@ func add_task(compounded_task : bool) -> void:
 		new_task_timer.start(task_time)
 	
 func remove_task(task : TasksGlobal.Tasks) -> void:
-	if (!task_timers[task]): return
+	if (!task_timers.has(task)): return
 	task_timers[task].queue_free()
 	task_timers.erase(task)
 	current_tasks.erase(task)
 	RemoveNotifTask.emit(task, true)
 	
 func task_expired(task : TasksGlobal.Tasks) -> void:
+	if (!task_timers.has(task)): return
 	task_timers[task].queue_free()
 	task_timers.erase(task)
 	current_tasks.erase(task)
 	RemoveNotifTask.emit(task, false)
+
+func game_won() -> void:
+	GameWon.emit()
+	music.stop()
+	

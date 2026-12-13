@@ -8,6 +8,7 @@ const CAT_EAT_HAND = preload("uid://cmx3bpr62un3q")
 const CAT_HEAD = preload("uid://cdmudm0vo6lwt")
 const HAND_NOT_HOLD_MEAT = preload("uid://bh16drc7cg4qv")
 const MEAT_HOLD = preload("uid://bl1r27h7322d2")
+const EAT_SFX = preload("res://SFX/freesound_community-eating-chips-81092.mp3")
 
 #Visuals
 @onready var cat_body: TextureRect = $CatBody
@@ -93,6 +94,7 @@ func cat_bite() -> void:
 	
 	bite_rect.position = eat_hit_box.global_position
 	hand_rect.position = hand_hit_box.global_position
+	AudioHandler.create_temporary_audio(self, EAT_SFX, 0, 1, "Sound Effect")
 	
 	if hand_rect.intersects(bite_rect):
 		fail_minigame()

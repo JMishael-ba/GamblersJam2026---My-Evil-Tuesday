@@ -2,6 +2,7 @@ extends TaskMinigame
 
 const TIC_TAC_TOE_CIRCLE = preload("uid://d11oqqotdwyhw")
 const TIC_TAC_TOE_X = preload("uid://dssmkotepkf5h")
+const SCRIBBLE_SFX = preload("res://SFX/freesound_community-scribble_short-104286.mp3")
 
 @onready var paper: TextureRect = $Paper
 @onready var grunt_pencil: TextureRect = $GruntPencil
@@ -39,6 +40,7 @@ func button_pressed(index : int) -> void:
 	if grid[x][y] == -1:
 		grid[x][y] = 1
 		buttons[index].texture_normal = TIC_TAC_TOE_CIRCLE
+		AudioHandler.create_temporary_audio(self, SCRIBBLE_SFX, 0, 1, "Sound Effect")
 		awaiting_turn = true
 		turn_timer.start()
 		await turn_timer.timeout
@@ -56,6 +58,7 @@ func boss_turn() -> void:
 		
 		if grid[x][y] == -1:
 			grid[x][y] = 0
+			AudioHandler.create_temporary_audio(self, SCRIBBLE_SFX, 0, 1, "Sound Effect")
 			button.texture_normal = TIC_TAC_TOE_X
 			turn_timer.start()
 			found = true

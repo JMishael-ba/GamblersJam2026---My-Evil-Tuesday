@@ -74,7 +74,7 @@ func higher_caliber() -> void:
 func trigger_happy() -> void:
 	PlayerGlobal.player.fire_rate.wait_time /= 1.2
 func vegetables() -> void:
-	PlayerGlobal.player.health *= 1.5
+	PlayerGlobal.player.max_health *= 1.5
 func leg_day() -> void:
 	PlayerGlobal.player.acceleration *=1.2
 func slim_barrel() -> void:

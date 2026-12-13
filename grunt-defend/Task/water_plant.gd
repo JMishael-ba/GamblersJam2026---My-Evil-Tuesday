@@ -5,6 +5,8 @@ const WATER_DROP = preload("uid://bhnkrtq82hoxy")
 const DROPLETS_REQUIRED : int = 20
 const FINAL_STATE : int = 3
 const DROPLET_VELOCITY : int = 300
+const WATER_SFX = preload("res://SFX/freesound_community-tap-water-45520.mp3")
+const GROW_SFX = preload("res://SFX/floraphonic-cartoon-slide-whistle-up-2-176650.mp3")
 
 #States
 var plant_states : Array[CompressedTexture2D] = [
@@ -19,6 +21,7 @@ var current_droplets : int = 0:
 		if (value == DROPLETS_REQUIRED):
 			current_droplets = 0
 			state+=1
+			AudioHandler.create_temporary_audio(self, GROW_SFX, 0, 1, "Sound Effect")
 			if state == FINAL_STATE:
 				exit_game()
 			else:
@@ -67,5 +70,6 @@ func spawn_droplet() -> void:
 		randf_range(droplet_spawn_points.global_position.y, droplet_spawn_points.global_position.y + droplet_spawn_points.size.y)
 		)
 	droplets.append(droplet)
+	AudioHandler.create_temporary_audio(self, WATER_SFX, 0, 1, "Sound Effect")
 func interval_ended() -> void:
 	can_water = true

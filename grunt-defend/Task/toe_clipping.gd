@@ -10,6 +10,7 @@ const CLIPPED_IMAGES : Array[CompressedTexture2D] = [
 	preload("uid://beni7wgpxcnsp")
 ]
 const NAIL = preload("uid://dibakf6rp4hu")
+const CLIP_SFX = preload("res://SFX/xpmonster-scissors-snip-1-422255.mp3")
 
 @onready var nail_clipper: TextureRect = $NailClipper
 @onready var foot_base: TextureRect = $FootBase
@@ -43,6 +44,7 @@ func clip_toe(index : int) -> void:
 		
 		nail.global_position = get_global_mouse_position()
 		add_child(nail)
+		AudioHandler.create_temporary_audio(self, CLIP_SFX, 0, 1, "Sound Effect")
 		#Infinitely falling nails that I do not want to care about lowk
 		check_all_clipped()
 	else:
