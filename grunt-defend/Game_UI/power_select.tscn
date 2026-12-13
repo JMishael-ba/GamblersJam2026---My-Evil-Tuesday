@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3lkl46hly7f2"]
 
-[ext_resource type="Script" uid="uid://c1m57n177et2t" path="res://Game_UI/power_select.gd" id="1_gl7gw"]
+[ext_resource type="Script" uid="uid://cc1kxknp68aud" path="res://Game_UI/power_select.gd" id="1_gl7gw"]
 [ext_resource type="Texture2D" uid="uid://cxpque5lqflx5" path="res://Sprites/Vegetables.png" id="2_gl7gw"]
 
 [sub_resource type="Animation" id="Animation_gl7gw"]
@@ -306,6 +306,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_gl7gw")
+power = null
 
 [node name="Image" type="TextureRect" parent="." unique_id=1096464054]
 layout_mode = 0
@@ -362,10 +363,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -8.0
-offset_right = -16.0
-offset_bottom = -8.0
 grow_horizontal = 2
 grow_vertical = 2
 

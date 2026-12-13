@@ -24,7 +24,12 @@ func _ready() -> void:
 			buttons.append(button)
 			button.pressed.connect(button_pressed.bind(index))
 			index +=1
-
+			
+func _process(_delta: float) -> void:
+	var final_position : Vector2 = get_global_mouse_position() + mouse_offset
+	
+	grunt_pencil.global_position = lerp(grunt_pencil.global_position, final_position, 0.05)
+	
 func button_pressed(index : int) -> void:
 	if awaiting_turn: return
 	
@@ -90,7 +95,7 @@ func check_state() -> bool:
 	if (grid[0][0] == grid[1][1] && grid[0][0] == grid[2][2] && grid[1][1] != -1):
 		determine_winner(grid[1][1])
 		return true
-	if (grid[0][2] == grid[1][1] && grid[0][0] == grid[2][0] && grid[1][1] != -1):
+	if (grid[0][2] == grid[1][1] && grid[0][2] == grid[2][0] && grid[1][1] != -1):
 		determine_winner(grid[1][1])
 		return true
 	#Check Stalemate
@@ -111,7 +116,3 @@ func determine_winner(winner_value : int) -> void:
 		exit_game()
 	else:
 		fail_minigame()
-func _process(_delta: float) -> void:
-	var final_position : Vector2 = get_global_mouse_position() + mouse_offset
-	
-	grunt_pencil.global_position = lerp(grunt_pencil.global_position, final_position, 0.05)

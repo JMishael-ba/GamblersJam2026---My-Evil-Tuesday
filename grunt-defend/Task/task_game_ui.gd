@@ -58,4 +58,5 @@ func task_won() -> void:
 	await animation_player.animation_finished
 	queue_free()
 	PlayerGlobal.player.using_UI = false
-	PlayerGlobal.call_upgrades(true)
+	PlayerGlobal.compounded_tasks +=1
+	PlayerGlobal.call_upgrades()

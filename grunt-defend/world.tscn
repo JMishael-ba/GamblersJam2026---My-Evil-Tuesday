@@ -42,7 +42,7 @@ texture = ExtResource("3_ioo17")
 [node name="Furniture" type="Node2D" parent="." unique_id=1923301546]
 
 [node name="PlantEvil1" type="Sprite2D" parent="Furniture" unique_id=1611380166]
-position = Vector2(160, -1009)
+position = Vector2(144, -829)
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_gbfbk")
 
@@ -66,11 +66,23 @@ position_smoothing_enabled = true
 [node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("3_tlwt5")]
 
 [node name="PlantTaskGiver" parent="." unique_id=1500701644 instance=ExtResource("5_036b0")]
-position = Vector2(155, -904)
+position = Vector2(151, -734)
 
 [node name="TicTacToeTaskGiver" parent="." unique_id=875840799 instance=ExtResource("5_036b0")]
 position = Vector2(-1138, -947)
 task_type = 1
+
+[node name="ToeGiver" parent="." unique_id=1509693212 instance=ExtResource("5_036b0")]
+position = Vector2(-1438, -36)
+task_type = 4
+
+[node name="CatGiver" parent="." unique_id=288302473 instance=ExtResource("5_036b0")]
+position = Vector2(-1312, 1404)
+task_type = 2
+
+[node name="HomeworkGiver" parent="." unique_id=665398306 instance=ExtResource("5_036b0")]
+position = Vector2(544, 1302)
+task_type = 3
 
 [node name="Borders" type="Node" parent="." unique_id=1387747981]
 

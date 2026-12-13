@@ -10,7 +10,12 @@ class_name PowerUp
 
 @export var power : PowersGlobal.PowerType
 
-var enabled : bool = false
+var enabled : bool = false:
+	set(value):
+		enabled = value
+		
+		if value:
+			on_enabled()
 
 func _ready() -> void:
 	text_label.text = PowersGlobal.power_info[power]["Name"]
@@ -20,6 +25,10 @@ func _ready() -> void:
 	button.mouse_entered.connect(hover)
 	button.mouse_exited.connect(unhover)
 
+func on_enabled() -> void:
+	if button.get_global_rect().has_point(get_global_mouse_position()):
+		animation_player.play("Hover")
+		
 func hover() -> void:
 	if enabled:
 		animation_player.play("Hover")

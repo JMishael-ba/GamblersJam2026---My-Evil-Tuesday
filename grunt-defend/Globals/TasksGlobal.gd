@@ -23,16 +23,16 @@ var task_info : Dictionary[Tasks, Dictionary] = {
 	Tasks.FeedTheCat : {
 		"Description" : "The evil cat is starving! She needs MEAT!",
 		"Title": "Avoid And Feed The Cat!",
-		"Game" : preload("uid://b736ku01y2bp")
+		"Game" : preload("uid://2vtag1ls7b0w")
 	},
 	Tasks.Homework : {
 		"Description" : "My HOMEWORK is taking too long! FINISH IT!",
 		"Title": "Multiple Choice!",
-		"Game" : preload("uid://b736ku01y2bp")
+		"Game" : preload("uid://dcgmw2ywx3cik")
 	},
 	Tasks.ClipToes : {
 		"Description" : "My toenails are too long! Clip them!",
 		"Title": "Clip the toenails!",
-		"Game" : preload("uid://b736ku01y2bp")
+		"Game" : preload("uid://unhqfqhoksrg")
 	},
 }

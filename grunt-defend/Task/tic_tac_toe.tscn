@@ -8,6 +8,7 @@
 
 [node name="TicTacToe" unique_id=2028976991 instance=ExtResource("1_pqlma")]
 script = ExtResource("2_hguq3")
+task_type = 1
 
 [node name="Paper" type="TextureRect" parent="." index="0" unique_id=1643184448]
 layout_mode = 1

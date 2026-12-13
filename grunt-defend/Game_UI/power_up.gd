@@ -9,7 +9,7 @@ const POWER_SELECT = preload("uid://3lkl46hly7f2")
 
 var power_ups : Array[PowerUp]
 var active : bool = true
-
+var camera : Camera2D
 signal finished()
 
 func _ready() -> void:
@@ -17,7 +17,17 @@ func _ready() -> void:
 		await PlayerGlobal.player.OutOfUI
 		
 	PlayerGlobal.player.using_UI = true
+	camera = get_viewport().get_camera_2d()
+	var tween : Tween = create_tween()
 	
+	tween.tween_property(color, "modulate", Color.WHITE, 0.5).set_trans(Tween.TRANS_CIRC)
+	tween.play()
+	tween.parallel()
+	tween.tween_property(camera, "zoom", camera.zoom + Vector2(0.2, 0.2), 0.5).set_trans(Tween.TRANS_CIRC)
+	tween.play()
+	start_choosing()
+
+func start_choosing() -> void:
 	var selected : Array[PowersGlobal.PowerType]
 	
 	while selected.size() < 3:
@@ -38,7 +48,6 @@ func _ready() -> void:
 	
 	await power_ups[2].animation_player.animation_finished
 	enable_power_up_select(true)
-
 func power_chosen(power : PowersGlobal.PowerType) -> void:
 	if !active: return
 	PlayerGlobal.add_power(power)
@@ -74,9 +83,7 @@ func slim_barrel() -> void:
 	PlayerGlobal.player.blast_shape.position.x = PlayerGlobal.player.blast_shape.shape.size.x*0.5
 
 func finish() -> void:
-	active = false
-	PlayerGlobal.player.using_UI = false
-	
+	active = false #Temp disable buttons
 	enable_power_up_select(false)
 	for power_select : PowerUp in power_ups:
 		power_select.animation_player.play("Disappear")
@@ -85,12 +92,25 @@ func finish() -> void:
 	
 	await power_ups[2].animation_player.animation_finished
 	
-	if PlayerGlobal.compounding_power_ups > 0:
-		PlayerGlobal.call_upgrades(true)
-		
-	finished.emit()
-	queue_free()
+	clear_power_ups()
 	
+	PlayerGlobal.compounding_power_ups -= 1
+	if PlayerGlobal.compounding_power_ups > 0:
+		active = true
+		start_choosing()
+	else:
+		var tween : Tween = create_tween()
+	
+		tween.tween_property(color, "modulate", Color("#ffffff00"), 0.5).set_trans(Tween.TRANS_CIRC)
+		tween.play()
+		tween.tween_property(camera, "zoom", camera.zoom - Vector2(0.2, 0.2), 0.5).set_trans(Tween.TRANS_CIRC)
+		tween.play()
+		
+		await tween.finished
+		PlayerGlobal.player.using_UI = false
+		finished.emit()
+		queue_free()
+		
 func enable_power_up_select(enabled : bool) -> void:
 	for power_select : PowerUp in power_ups:
 		if enabled:
@@ -98,3 +118,8 @@ func enable_power_up_select(enabled : bool) -> void:
 		else:
 			power_select.button.pressed.disconnect(power_chosen)
 		power_select.enabled = enabled
+
+func clear_power_ups() -> void:
+	for power_select : PowerUp in power_ups:
+		power_select.queue_free()
+	power_ups = []

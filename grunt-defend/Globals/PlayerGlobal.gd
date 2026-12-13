@@ -34,8 +34,8 @@ func _ready() -> void:
 	get_tree().current_scene.add_child(new_task_timer)
 	get_tree().current_scene.add_child(game_timer)
 	
-	upgrade_timer.one_shot = true
-	upgrade_timer.timeout.connect(call_upgrades.bind(false))
+	upgrade_timer.one_shot = false
+	upgrade_timer.timeout.connect(call_upgrades)
 	upgrade_timer.start(33)
 	
 	new_task_timer.one_shot = true
@@ -49,19 +49,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate
 
-func call_upgrades(compounding : bool) -> void:
-	if (!compounding):
-		upgrade_timer.start(33)
+func call_upgrades() -> void:
+	compounding_power_ups +=1
+	if (power_up_screen != null): return
 	
-	if (power_up_screen != null):
-		compounding_power_ups +=1
-		return
-		
 	power_up_screen = POWER_UP_UI.instantiate()
 	get_tree().current_scene.add_child(power_up_screen)
-	
-	if compounding:
-		compounding_power_ups-=1
 
 func add_power(power : PowersGlobal.PowerType) -> void:
 	PowerAdded.emit(power)
@@ -105,6 +98,7 @@ func add_task(compounded_task : bool) -> void:
 		new_task_timer.start(task_time)
 	
 func remove_task(task : TasksGlobal.Tasks) -> void:
+	if (!task_timers[task]): return
 	task_timers[task].queue_free()
 	task_timers.erase(task)
 	current_tasks.erase(task)

@@ -1,0 +1,188 @@
+[gd_scene format=3 uid="uid://unhqfqhoksrg"]
+
+[ext_resource type="PackedScene" uid="uid://clrmikw0a26hk" path="res://Task/task_minigame.tscn" id="1_pu6p1"]
+[ext_resource type="Texture2D" uid="uid://bln1dpe1w73h5" path="res://Sprites/nailclipping/Clipping.png" id="2_0yivc"]
+[ext_resource type="Script" uid="uid://cxbrkhl2tw0u4" path="res://Task/toe_clipping.gd" id="2_4ipcx"]
+[ext_resource type="Texture2D" uid="uid://bjfc3v42bji6" path="res://Sprites/nailclipping/FootBase.png" id="3_4ipcx"]
+[ext_resource type="Texture2D" uid="uid://dx1mbh66fmxm1" path="res://Sprites/nailclipping/Toe1.png" id="4_ora3i"]
+[ext_resource type="Texture2D" uid="uid://bfja74umw26ey" path="res://Sprites/nailclipping/Toe2.png" id="5_n5836"]
+[ext_resource type="Texture2D" uid="uid://bywnrkh42il2" path="res://Sprites/nailclipping/Toe3.png" id="6_gkawv"]
+[ext_resource type="Texture2D" uid="uid://do86xi3u4r6lq" path="res://Sprites/nailclipping/Toe4.png" id="7_fbhny"]
+[ext_resource type="Texture2D" uid="uid://mt6ty2hfxhlv" path="res://Sprites/nailclipping/toe5.png" id="8_x1mut"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1pwl8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xu0x4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_o6me8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hram3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gsksk"]
+
+[node name="ToeClipping" unique_id=2028976991 instance=ExtResource("1_pu6p1")]
+script = ExtResource("2_4ipcx")
+task_type = 4
+
+[node name="FootBase" type="TextureRect" parent="." index="0" unique_id=1982775436]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("3_4ipcx")
+expand_mode = 1
+
+[node name="Toe1" type="TextureRect" parent="FootBase" index="0" unique_id=746397102]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("4_ora3i")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="FootBase/Toe1" index="0" unique_id=1541383118]
+layout_mode = 0
+offset_left = 260.0
+offset_top = 73.0
+offset_right = 277.0
+offset_bottom = 98.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1pwl8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xu0x4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o6me8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hram3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gsksk")
+
+[node name="Toe2" type="TextureRect" parent="FootBase" index="1" unique_id=100280130]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_n5836")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="FootBase/Toe2" index="0" unique_id=817996010]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 51.0
+offset_right = 253.0
+offset_bottom = 77.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1pwl8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xu0x4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o6me8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hram3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gsksk")
+
+[node name="Toe3" type="TextureRect" parent="FootBase" index="2" unique_id=774990389]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("6_gkawv")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="FootBase/Toe3" index="0" unique_id=1021990778]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 27.0
+offset_right = 222.0
+offset_bottom = 56.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1pwl8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xu0x4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o6me8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hram3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gsksk")
+
+[node name="Toe4" type="TextureRect" parent="FootBase" index="3" unique_id=1406627761]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("7_fbhny")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="FootBase/Toe4" index="0" unique_id=1000107157]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 12.0
+offset_right = 194.0
+offset_bottom = 38.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1pwl8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xu0x4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o6me8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hram3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gsksk")
+
+[node name="Toe5" type="TextureRect" parent="FootBase" index="4" unique_id=1195886903]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -400.0
+offset_right = 200.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("8_x1mut")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="FootBase/Toe5" index="0" unique_id=2053390085]
+layout_mode = 0
+offset_left = 121.0
+offset_top = 9.0
+offset_right = 156.0
+offset_bottom = 35.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1pwl8")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_xu0x4")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_o6me8")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_hram3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_gsksk")
+
+[node name="NailClipper" type="TextureRect" parent="." index="1" unique_id=1723458488]
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("2_0yivc")
+expand_mode = 1
