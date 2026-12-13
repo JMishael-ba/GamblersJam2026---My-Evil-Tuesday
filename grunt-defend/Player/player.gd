@@ -5,7 +5,7 @@ const MAX_SPEED : float = 600
 const ROLL : float = 800
 const RECOIL : float = 600
 const STAMINA_REGEN_SEC : float = 40
-
+const PERCENT_HEALTH_PER_SEC : float = 0.05
 #Checks
 var using_UI : bool = false:
 	set(value):
@@ -19,8 +19,14 @@ var deceleration : float = 400
 var max_health : int = 100
 var health : int = 100:
 	set(value):
+		if value < health:
+			post_damage.stop()
+			health_regen.stop()
+			post_damage.start()
+			
 		health = clamp(value, 0, max_health)
-		HealthUpdated.emit(value)
+		HealthUpdated.emit(health)
+		
 		
 var stamina : float = 100:
 	set(value):
@@ -28,6 +34,11 @@ var stamina : float = 100:
 var rolling : bool = false #Player is immune during this period
 var stamina_regen : bool = false
 var damage : int = 100
+var dead : bool = false
+
+#Player Death Velocity
+var death_velocity : float = -500
+var death_acceleration : float = 500
 
 signal OutOfUI()
 signal HealthUpdated(current_health : int)
@@ -35,6 +46,8 @@ signal HealthUpdated(current_health : int)
 @onready var roll_timer: Timer = $RollTimer
 @onready var fire_rate: Timer = $FireRate
 @onready var post_roll: Timer = $PostRoll
+@onready var post_damage: Timer = $PostDamage
+@onready var health_regen: Timer = $HealthRegen
 
 #Misc
 @onready var shotgun_blast: Area2D = $ShotgunBlast
@@ -51,12 +64,19 @@ func _ready() -> void:
 	roll_timer.timeout.connect(roll_ended)
 	fire_rate.timeout.connect(shotgun_ended)
 	post_roll.timeout.connect(start_stamina_regen)
+	post_damage.timeout.connect(start_heal_regen)
+	health_regen.timeout.connect(regen_health)
 	
 	PlayerGlobal.player = self
 	set_animation("Idle", 1)
 	shotgun_animation.play("Idle")
 	
 func _process(delta: float) -> void:
+	if dead:
+		position.y += delta*death_velocity
+		death_velocity += delta*death_acceleration
+		return
+		
 	if stamina_regen && stamina < 100:
 		stamina += delta*STAMINA_REGEN_SEC
 	
@@ -71,13 +91,22 @@ func _process(delta: float) -> void:
 	
 	hands.look_at(get_global_mouse_position())
 	
+	
 func _physics_process(delta: float) -> void:
+	if dead: return
 	var previous_magnitude : float = velocity.length()
 	player_walk(delta)
 	player_roll()
 	player_shoot()
 	move_and_slide()
 	update_animation(previous_magnitude)
+
+func start_heal_regen() -> void:
+	health_regen.start()
+
+func regen_health() -> void:
+	health += max_health*PERCENT_HEALTH_PER_SEC
+	health_regen.start()
 	
 func player_walk(delta : float) -> void:
 	if rolling: return

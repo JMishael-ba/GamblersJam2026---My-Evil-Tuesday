@@ -13,40 +13,29 @@ const TASK_NOTIFICATION = preload("uid://bhtlvoo1aw7jd")
 @onready var time: Label = $TimerBomb/Time
 @onready var bomb_animator: AnimationPlayer = $TimerBomb/BombAnimator
 @onready var health_animator: AnimationPlayer = $HealthBarIcon/HealthAnimator
+@onready var transition: AnimationPlayer = $Transition
 
 var power_icons : Dictionary[PowersGlobal.PowerType, PowerIcon]
 var task_notifications : Dictionary[TasksGlobal.Tasks, TaskNotification]
 
-var cigar_images : Array[CompressedTexture2D]
 var cigar_index : int = 0:
 	set(value):
 		cigar_index = clamp(value, 0, 95)
 var displayed_health : int
+var won : bool = false
 
 func _ready() -> void:
-	var directory : DirAccess = DirAccess.open("res://Sprites/cigarette_sprites/")
-	
-	if (!directory):
-		push_warning("Room data could not be loaded!")
-		return
-	
-	directory.list_dir_begin()
-	
-	for file : String in directory.get_files():
-		if (file.contains(".import")): continue
-		var cigar_sprite : CompressedTexture2D = load(directory.get_current_dir() + "/" + file)
-		cigar_images.append(cigar_sprite)
-	
 	PlayerGlobal.PowerAdded.connect(power_added)
 	PlayerGlobal.AddNotifTask.connect(task_added)
 	PlayerGlobal.RemoveNotifTask.connect(task_remove)
 	PlayerGlobal.player.HealthUpdated.connect(health_updated)
-	
+	PlayerGlobal.GameWon.connect(game_won)
 	health_updated(PlayerGlobal.player.health)
 	bomb_animator.play("Loop")
+	transition.play("Enter")
 
 func _process(_delta: float) -> void:
-	var chosen_image : CompressedTexture2D = cigar_images[cigar_index]
+	var chosen_image : CompressedTexture2D = PlayerGlobal.cigar_images[cigar_index]
 	
 	if health_bar_icon.texture != chosen_image:
 		health_bar_icon.texture = chosen_image
@@ -62,12 +51,20 @@ func _process(_delta: float) -> void:
 		seconds = "0" + seconds
 	
 	time.text = minutes+":"+seconds
+
+func game_won() -> void:
+	won = true
+	transition.play("Transition")
 	
+	await transition.animation_finished
+	
+	get_tree().change_scene_to_file("res://scenes/Ending.tscn")
 func health_updated(health : int) -> void:
+	if won: return
 	var max_health : int = PlayerGlobal.player.max_health
 	var ratio : float = float(health) / float(max_health)
 	var difference = float(abs(displayed_health - health)) / float(max_health)
-	var index : int = (cigar_images.size()-1) - int((cigar_images.size()-1)*ratio)
+	var index : int = (PlayerGlobal.cigar_images.size()-1) - int((PlayerGlobal.cigar_images.size()-1)*ratio)
 	var tween : Tween = create_tween()
 	
 	tween.tween_property(self, "cigar_index", index, 0.5).set_trans(Tween.TRANS_SINE)
@@ -81,6 +78,11 @@ func health_updated(health : int) -> void:
 			health_animator.play("Critically_Damaged")
 		else:
 			health_animator.play("Damaged")
+	
+	if health == 0:
+		transition.play("Transition", -1, 0.5)
+		await transition.animation_finished
+		get_tree().change_scene_to_file("res://scenes/lose.tscn")
 	
 func power_added(power : PowersGlobal.PowerType) -> void:
 	if !power_icons.has(power):

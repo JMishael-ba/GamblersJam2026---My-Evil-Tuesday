@@ -1,6 +1,6 @@
 extends Node
 
-const TASK_EXPIRY : int = 66 #seconds
+const TASK_EXPIRY : int = 40 #seconds
 enum Tasks {
 	WaterPlants,
 	TicTacToe,

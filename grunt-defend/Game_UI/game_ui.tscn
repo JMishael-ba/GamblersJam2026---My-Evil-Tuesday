@@ -5,11 +5,10 @@
 [ext_resource type="FontFile" uid="uid://3l8yvecoc4q3" path="res://DS-DIGIT.TTF" id="3_apryq"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8no6r"]
-load_path = "res://.godot/imported/Henchman Sprites_001.png-165c32d8d393ab019fdb8a05d4c42bd2.ctex"
 
 [sub_resource type="Animation" id="Animation_l48bp"]
 resource_name = "Critically_Damaged"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -183,6 +182,58 @@ _data = {
 &"RESET": SubResource("Animation_e11th")
 }
 
+[sub_resource type="Animation" id="Animation_ycgkr"]
+resource_name = "Enter"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_62j1o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_atamf"]
+resource_name = "Transition"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ycgkr"]
+_data = {
+&"Enter": SubResource("Animation_ycgkr"),
+&"RESET": SubResource("Animation_62j1o"),
+&"Transition": SubResource("Animation_atamf")
+}
+
 [node name="GameUI" type="CanvasLayer" unique_id=45229074]
 script = ExtResource("1_8no6r")
 
@@ -196,9 +247,9 @@ grow_vertical = 0
 theme_override_constants/separation = 50
 
 [node name="TaskBar" type="VBoxContainer" parent="." unique_id=1234445871]
-offset_top = 125.0
+offset_top = 45.0
 offset_right = 168.0
-offset_bottom = 519.0
+offset_bottom = 439.0
 theme_override_constants/separation = 140
 
 [node name="CompoundedTaskTimer" type="Timer" parent="." unique_id=243234122]
@@ -277,3 +328,17 @@ vertical_alignment = 1
 
 [node name="BombAnimator" type="AnimationPlayer" parent="TimerBomb" unique_id=1063334871]
 libraries/ = SubResource("AnimationLibrary_l48bp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=576294735]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 718.0
+offset_bottom = 592.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Transition" type="AnimationPlayer" parent="." unique_id=1010472999]
+libraries/ = SubResource("AnimationLibrary_ycgkr")

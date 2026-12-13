@@ -1,7 +1,11 @@
 [gd_scene format=3 uid="uid://dxlj1mesvfd47"]
 
 [ext_resource type="Script" uid="uid://1lbw64tk7txu" path="res://scripts/settings.gd" id="1_5p8wc"]
-[ext_resource type="Texture2D" uid="uid://pv85pbyw6wlo" path="res://assets/jocelynsyrusmeschackgobarba.jpg" id="2_r6d6q"]
+[ext_resource type="Shader" uid="uid://lffjxn6hcqoe" path="res://Menu_UI/menu.gdshader" id="2_6wm04"]
+[ext_resource type="Texture2D" uid="uid://bs0yft0pk3ytl" path="res://Sprites/MenuPattern.png" id="3_f4mfi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_es4n0"]
+shader = ExtResource("2_6wm04")
 
 [node name="Settings" type="Control" unique_id=2144548483]
 layout_mode = 3
@@ -12,69 +16,117 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5p8wc")
 
-[node name="SettingsBackground" type="TextureRect" parent="." unique_id=1005284496]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_r6d6q")
+[node name="Background" type="TextureRect" parent="." unique_id=1182420397]
+material = SubResource("ShaderMaterial_es4n0")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 5848.0
+offset_bottom = 3680.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_f4mfi")
 expand_mode = 1
+stretch_mode = 1
 
-[node name="ExitButton" type="TextureButton" parent="." unique_id=2011402611]
+[node name="Master Volume" type="RichTextLabel" parent="." unique_id=207241524]
+clip_contents = false
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("2_r6d6q")
-ignore_texture_size = true
-stretch_mode = 0
-
-[node name="Master" type="HSlider" parent="." unique_id=1304196840]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 16.0
-min_value = -15.0
-max_value = 15.0
-
-[node name="RichTextLabel" type="RichTextLabel" parent="Master" unique_id=207241524]
-layout_mode = 0
-offset_right = 287.0
-offset_bottom = 50.0
+offset_left = 584.0
+offset_top = 16.0
+offset_right = 1128.0
+offset_bottom = 106.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
 theme_override_font_sizes/normal_font_size = 48
 text = "MASTER VOLUME"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BGM" type="HSlider" parent="." unique_id=272001130]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 16.0
+[node name="MasterSlider" type="HSlider" parent="Master Volume" unique_id=1304196840]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -251.0
+offset_top = -16.0
+offset_right = 259.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 0
 min_value = -15.0
 max_value = 15.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BGM" unique_id=1552740045]
+[node name="Music" type="RichTextLabel" parent="." unique_id=1747888955]
+clip_contents = false
 layout_mode = 0
-offset_right = 287.0
-offset_bottom = 50.0
+offset_left = 584.0
+offset_top = 156.0
+offset_right = 1128.0
+offset_bottom = 246.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
 theme_override_font_sizes/normal_font_size = 48
-text = "BACKGROUND MUSIC"
+text = "MUSIC VOLUME"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SFX" type="HSlider" parent="." unique_id=405283738]
-layout_mode = 0
-offset_right = 8.0
-offset_bottom = 16.0
+[node name="MusicSlider" type="HSlider" parent="Music" unique_id=1645149799]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -251.0
+offset_top = -16.0
+offset_right = 259.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 0
 min_value = -15.0
 max_value = 15.0
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SFX" unique_id=1091391164]
+[node name="Sound Effects" type="RichTextLabel" parent="." unique_id=529592327]
+clip_contents = false
 layout_mode = 0
-offset_right = 287.0
-offset_bottom = 50.0
+offset_left = 584.0
+offset_top = 306.0
+offset_right = 1128.0
+offset_bottom = 396.0
 theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0.9490196, 0.9490196, 0.9490196, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
 theme_override_font_sizes/normal_font_size = 48
-text = "SOUND EFFECTS"
+text = "SFX VOLUME"
+horizontal_alignment = 1
 vertical_alignment = 1
 
-[connection signal="drag_ended" from="Master" to="." method="_on_master_drag_ended"]
-[connection signal="drag_ended" from="BGM" to="." method="_on_bgm_drag_ended"]
-[connection signal="drag_ended" from="SFX" to="." method="_on_sfx_drag_ended"]
+[node name="SFXSlider" type="HSlider" parent="Sound Effects" unique_id=352443833]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -251.0
+offset_top = -16.0
+offset_right = 259.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 0
+min_value = -15.0
+max_value = 15.0
+
+[connection signal="drag_ended" from="Master Volume/MasterSlider" to="." method="_on_master_slider_drag_ended"]
+[connection signal="drag_ended" from="Music/MusicSlider" to="." method="_on_music_slider_drag_ended"]
+[connection signal="drag_ended" from="Sound Effects/SFXSlider" to="." method="_on_sfx_slider_drag_ended"]

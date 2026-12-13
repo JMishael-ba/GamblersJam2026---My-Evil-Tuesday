@@ -2,21 +2,22 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://pv85pbyw6wlo"
-path="res://.godot/imported/jocelynsyrusmeschackgobarba.jpg-7b4c15bc7ffcf471e31542c930a09c4f.ctex"
+uid="uid://k6hkblwllkhp"
+path="res://.godot/imported/MrEvilChilling.png-0d308a0286b9a1856149b7524cb71b0f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/jocelynsyrusmeschackgobarba.jpg"
-dest_files=["res://.godot/imported/jocelynsyrusmeschackgobarba.jpg-7b4c15bc7ffcf471e31542c930a09c4f.ctex"]
+source_file="res://Sprites/MrEvilChilling.png"
+dest_files=["res://.godot/imported/MrEvilChilling.png-0d308a0286b9a1856149b7524cb71b0f.ctex"]
 
 [params]
 
 compress/mode=0
 compress/high_quality=false
+compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
@@ -25,6 +26,8 @@ compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
+mipmaps/preserve_alpha_test_coverage=false
+mipmaps/alpha_test_threshold=0.5
 roughness/mode=0
 roughness/src_normal=""
 process/channel_remap/red=0

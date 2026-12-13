@@ -1,7 +1,69 @@
 [gd_scene format=3 uid="uid://dxyjy820sfem1"]
 
 [ext_resource type="Script" uid="uid://csjwb4did3uis" path="res://scripts/menu.gd" id="1_yqeox"]
-[ext_resource type="Texture2D" uid="uid://pv85pbyw6wlo" path="res://assets/jocelynsyrusmeschackgobarba.jpg" id="2_vjb58"]
+[ext_resource type="Shader" uid="uid://lffjxn6hcqoe" path="res://Menu_UI/menu.gdshader" id="2_con2f"]
+[ext_resource type="Texture2D" uid="uid://bs0yft0pk3ytl" path="res://Sprites/MenuPattern.png" id="3_mhnvy"]
+[ext_resource type="Texture2D" uid="uid://c13hjw6j814nb" path="res://Sprites/SplashMenu.png" id="4_g3eks"]
+[ext_resource type="AudioStream" uid="uid://dkdgfotpql5o0" path="res://SFX/Menu.wav" id="5_4ytvr"]
+[ext_resource type="Texture2D" uid="uid://claxs0ngp35yi" path="res://Sprites/GameTitle.png" id="5_13sgg"]
+[ext_resource type="PackedScene" uid="uid://25fua78iix4v" path="res://scenes/button.tscn" id="6_v86rl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vjb58"]
+shader = ExtResource("2_con2f")
+
+[sub_resource type="Animation" id="Animation_yjqpq"]
+resource_name = "In"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4bx60"]
+resource_name = "Out"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_i2l1n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g3eks"]
+_data = {
+&"In": SubResource("Animation_yjqpq"),
+&"Out": SubResource("Animation_4bx60"),
+&"RESET": SubResource("Animation_i2l1n")
+}
 
 [node name="Menu" type="Control" unique_id=841792515]
 layout_mode = 3
@@ -12,75 +74,132 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_yqeox")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1686221116]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_vjb58")
+[node name="Background" type="TextureRect" parent="." unique_id=441477646]
+material = SubResource("ShaderMaterial_vjb58")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 7784.0
+offset_bottom = 4732.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_mhnvy")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Decor" type="TextureRect" parent="." unique_id=1539414445]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_g3eks")
 expand_mode = 1
 
-[node name="Play" type="TextureButton" parent="." unique_id=1053825139]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("2_vjb58")
-ignore_texture_size = true
-stretch_mode = 0
+[node name="Title" type="TextureRect" parent="." unique_id=1495232309]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.99997
+offset_top = -37.0
+offset_right = 147.0
+offset_bottom = 595.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_13sgg")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Play" unique_id=1750620696]
+[node name="Play" parent="." unique_id=1357821893 instance=ExtResource("6_v86rl")]
 layout_mode = 0
-offset_right = 842.0
-offset_bottom = 139.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 64
-text = "PLAY"
+offset_left = 75.0
+offset_top = 300.0
+offset_right = 349.0
+offset_bottom = 403.0
+
+[node name="Label" type="Label" parent="Play" unique_id=403334474]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 48
+text = "Play"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Settings" type="TextureButton" parent="." unique_id=1186703218]
+[node name="Settings" parent="." unique_id=1632036009 instance=ExtResource("6_v86rl")]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("2_vjb58")
-ignore_texture_size = true
-stretch_mode = 0
+offset_left = 75.0
+offset_top = 415.0
+offset_right = 349.0
+offset_bottom = 518.0
 
-[node name="RichTextLabel2" type="RichTextLabel" parent="Settings" unique_id=996733972]
-layout_mode = 0
-offset_left = 139.0
-offset_right = 981.0
-offset_bottom = 139.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 64
-text = "SETTINGS"
+[node name="Label" type="Label" parent="Settings" unique_id=794005358]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 38
+text = "Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Quit" type="TextureButton" parent="." unique_id=492645671]
+[node name="Quit" parent="." unique_id=1526098364 instance=ExtResource("6_v86rl")]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture_normal = ExtResource("2_vjb58")
-ignore_texture_size = true
-stretch_mode = 0
+offset_left = 75.0
+offset_top = 530.0
+offset_right = 349.0
+offset_bottom = 633.0
 
-[node name="RichTextLabel3" type="RichTextLabel" parent="Quit" unique_id=2123230456]
-layout_mode = 0
-offset_left = 139.0
-offset_right = 981.0
-offset_bottom = 139.0
-theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 64
-text = "QUIT"
+[node name="Label" type="Label" parent="Quit" unique_id=1185266639]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
+theme_override_font_sizes/font_size = 48
+text = "Quit"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Title" type="TextureRect" parent="." unique_id=830984310]
+[node name="Timer" type="Timer" parent="." unique_id=1487041412]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=367931436]
+stream = ExtResource("5_4ytvr")
+volume_db = -10.0
+autoplay = true
+bus = &"Music"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1130720256]
+modulate = Color(1, 1, 1, 0)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_vjb58")
-expand_mode = 1
+offset_left = 3.0
+offset_top = 38.0
+offset_right = 1929.0
+offset_bottom = 1225.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=962187013]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_g3eks")
 
 [connection signal="pressed" from="Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]

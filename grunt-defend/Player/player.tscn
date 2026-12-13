@@ -1270,12 +1270,14 @@ script = ExtResource("1_4ntmi")
 shape = SubResource("CircleShape2D_g4v7s")
 
 [node name="PlayerBody" type="AnimatedSprite2D" parent="." unique_id=1810920524]
+y_sort_enabled = true
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 animation = &"Decelerating"
 frame = 5
 
 [node name="Hands" type="AnimatedSprite2D" parent="." unique_id=1569440674]
+y_sort_enabled = true
 scale = Vector2(0.1, 0.1)
 sprite_frames = SubResource("SpriteFrames_ih3ds")
 animation = &"Fire"
@@ -1289,6 +1291,13 @@ wait_time = 0.8
 
 [node name="FireRate" type="Timer" parent="." unique_id=886875810]
 wait_time = 2.0
+
+[node name="PostDamage" type="Timer" parent="." unique_id=277743894]
+wait_time = 3.0
+one_shot = true
+
+[node name="HealthRegen" type="Timer" parent="." unique_id=322145106]
+one_shot = true
 
 [node name="ShotgunBlast" type="Area2D" parent="." unique_id=1284236689]
 monitoring = false
