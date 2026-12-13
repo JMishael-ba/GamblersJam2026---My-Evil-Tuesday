@@ -1,7 +1,7 @@
 extends Node
 
 #var summon = NPCsummoner #how to what
-var ThirtyFiveTimer : Timer = Timer.new()
+var ThirtyFiveTimer : Timer
 var possibleSpawn: Array
 
 const grandPa = preload("res://NPCs/GranPlayer/gran_player.tscn")
@@ -39,22 +39,24 @@ var wave ={
 	}
 var maxWaves = wave.size() #before it reaches this number, it stops
 
-
-func _ready() -> void:
-	get_tree().current_scene.add_child(ThirtyFiveTimer)
-	wavesPassed=0
-	totalEnemies=15
-	currentlySpawning = false
-	isAtMaxBullets = false
-	ThirtyFiveTimer.wait_time=15
-	ThirtyFiveTimer.timeout.connect(After35Seconds)
-	ThirtyFiveTimer.start()
-	possibleSpawn=get_tree().get_nodes_in_group("NPCspawn")
-	
 func _process(_delta: float) -> void:
 	if get_tree().get_nodes_in_group("Bullet").size() > 500: isAtMaxBullets=true
 	else: isAtMaxBullets=false
 	
+func start_game():
+	var previousEnemies=get_tree().get_nodes_in_group("npc") ###################
+	for ene in previousEnemies: ene.queue_free() #################
+	ThirtyFiveTimer = Timer.new()
+	get_tree().current_scene.add_child(ThirtyFiveTimer)
+	ThirtyFiveTimer.wait_time=5
+	ThirtyFiveTimer.timeout.connect(After35Seconds)
+	ThirtyFiveTimer.start()
+	possibleSpawn=get_tree().get_nodes_in_group("NPCspawn")
+	wavesPassed=0
+	totalEnemies=15
+	currentlySpawning = false
+	isAtMaxBullets = false
+
 func After35Seconds():
 	next_wave()
 	ThirtyFiveTimer.start()

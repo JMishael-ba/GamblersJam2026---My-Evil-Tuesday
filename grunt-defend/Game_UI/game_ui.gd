@@ -82,8 +82,8 @@ func health_updated(health : int) -> void:
 	
 	if health == 0:
 		transition.play("Transition", -1, 0.5)
-		await transition.animation_finished
-		get_tree().change_scene_to_file("res://scenes/lose.tscn")
+		#await transition.animation_finished
+		get_tree().change_scene_to_file("res://scenes/lose2.tscn")
 	
 func power_added(power : PowersGlobal.PowerType) -> void:
 	if !power_icons.has(power):

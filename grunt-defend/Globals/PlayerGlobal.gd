@@ -88,7 +88,7 @@ func _process(delta: float) -> void:
 		music.pitch_scale = 1.5 - (game_timer.time_left/game_win_time)*0.5
 
 func removePlayerHealth(damage):
-	if player.rolling == false:
+	if player != null and player.rolling == false:
 		player.health-=damage
 
 func call_upgrades() -> void:
