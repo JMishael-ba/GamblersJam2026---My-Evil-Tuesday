@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://c6kjmjk34t0n5"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_g0lrk"]
+
+[resource]
+script = ExtResource("1_g0lrk")
+minDistance = 200
+NPC_type = "Noodle Kid"
+health = 100
+damage = 1
+walkSpeed = 400
+cooldown = 5.0
+metadata/_custom_type_script = "uid://dvetihsytb6dd"

@@ -13,9 +13,13 @@ extends CharacterBody2D
 @export var walkSpeed: int = 200 ##Base speed, Varies it's walkspeed from 0.8x till 2x multiplier. If it moves too fast then it bounces when it reaches
 @export var cooldown: float =  1##How long till their next attack
 
+@onready var collisionShape := $CollisionShape2D as CollisionShape2D
 @onready var navAgent := $NavigationAgent2D as NavigationAgent2D
 @onready var timepath := $PathTimer as Timer
 @onready var downTime := $Downtime as Timer
+@onready var timeTillGone := $TimeTillGone as Timer
+
+
 @onready var spriteBody := $Body as AnimatedSprite2D
 @onready var spriteArms := $Arms as Node2D
 @onready var spriteHands := $Arms/Hands as AnimatedSprite2D
@@ -25,6 +29,7 @@ extends CharacterBody2D
 #@onready var entity_sfx = $EntitySFX 
 
 var inRange = false
+var isAlive = true
 var inCooldown = false #turn to true every attack
 var disMulti = randf_range(0.7,0.9)
 var speedMulti = randf_range(0.70,2)
@@ -63,7 +68,7 @@ func _physics_process(delta: float) -> void:
 			velocity -= velocity.normalized()*delta*slipMulti*lineToDestination*2
 			if velocity.length() < 200:
 				velocity = Vector2.ZERO
-	
+		update_animation(previous_magnitude)
 	'''
 	if next_velocity != Vector2.ZERO:
 		entity_sfx.play_footstep(walk_time, walk_volume) used previously for footsteps
@@ -71,7 +76,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		update_animation(false)
 	'''
-	update_animation(previous_magnitude)
 	move_and_slide()
 
 #for pathfinding
@@ -85,7 +89,8 @@ func _on_path_timer_timeout() -> void:
 	if(destination!=null): 
 		makePath()
 	else:  
-		print("no point")
+		#print("no point")
+		pass
 	timepath.start()
 
 func set_animation(animation : String, speed : float) -> void: 
@@ -117,20 +122,39 @@ func update_animation(moving : bool) -> void:
 		
 	animation_player.play(next_animation, 0, animation_speed)
 '''
-func checkHealth():
-	if health <=0:
-		queue_free()
-
 func damageNPC(damage:int):
-	print("HI3")
 	health -= damage
 
 func damagePlayer():
 	PlayerGlobal.removePlayerHealth(damage)
 
+func checkHealth():
+	if health <=0 and isAlive == true: 
+		showDeath()
+
+func showDeath():
+	isAlive=false
+	var x=600
+	handAnim.play("Death", -1, timeTillGone.wait_time)
+	bodyAnim.play("Death", -1, timeTillGone.wait_time)
+	destination=null
+	collisionShape.disabled=true
+	timeTillGone.start()
+	velocity.y = -600 #go up
+	await get_tree().create_timer(0.5).timeout
+	spriteBody.flip_v = true
+	spriteHands.flip_h = true
+	velocity.y=600 #go down
+	await get_tree().create_timer(0.05).timeout
+	velocity.y=4800 #go down faster
+	
 func setCooldown():
 	inCooldown=true
 	downTime.start(cooldown)
 
 func _on_cooldown_timeout() -> void:
 	inCooldown=false
+
+func _on_time_till_gone_timeout() -> void:
+	print("actually gone")
+	queue_free()

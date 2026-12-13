@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://dm842emnnk0xe"]
+
+[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_mvssh"]
+
+[resource]
+script = ExtResource("1_mvssh")
+minDistance = 500
+NPC_type = "Slingshot Kid"
+metadata/_custom_type_script = "uid://dvetihsytb6dd"

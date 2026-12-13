@@ -33,6 +33,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 NPCspawn="places where NPC can spawn"
+Bullet="For all bullets"
 
 [gui]
 
@@ -78,6 +79,7 @@ Test={
 
 [layer_names]
 
+2d_physics/layer_1="Environment"
 2d_navigation/layer_1="NPC navigation"
 2d_physics/layer_2="NPC"
 

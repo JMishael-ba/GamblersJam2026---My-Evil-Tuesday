@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qrfl6atb0vtt"
-path="res://.godot/imported/coolPlayer.png-4789f7524276ea18add13556dfc3e0de.ctex"
+uid="uid://4skfubq7p16w"
+path="res://.godot/imported/coolPlayerHandAttack.png-d934641a1701e937edc434c878e1f857.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Sprites/coolPlayer.png"
-dest_files=["res://.godot/imported/coolPlayer.png-4789f7524276ea18add13556dfc3e0de.ctex"]
+source_file="res://Sprites/Cool Player/coolPlayerHandAttack.png"
+dest_files=["res://.godot/imported/coolPlayerHandAttack.png-d934641a1701e937edc434c878e1f857.ctex"]
 
 [params]
 

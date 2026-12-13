@@ -12,9 +12,7 @@ Tier changes
 
 '''
 
-const melee = preload("res://NPCs/Melee/melee_player.tscn")
-
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	#take a list
 	#calls spawn npc on it, and pops it out
 	

@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://wmgv638qqfhh"]
-
-[ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_lh5vd"]
-
-[resource]
-script = ExtResource("1_lh5vd")
-minDistance = 600
-NPC_type = "\"Sniper\""
-metadata/_custom_type_script = "uid://dvetihsytb6dd"

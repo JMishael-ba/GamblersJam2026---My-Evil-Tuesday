@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://dhq2rxxtkabqj" path="res://NPCs/GranPlayer/gran_player.gd" id="1_7qcie"]
 [ext_resource type="Texture2D" uid="uid://ckhx41j1wrbw5" path="res://icon.svg" id="1_wdqs8"]
-[ext_resource type="Texture2D" uid="uid://qrfl6atb0vtt" path="res://Sprites/coolPlayer.png" id="2_6dcqj"]
+[ext_resource type="Texture2D" uid="uid://qrfl6atb0vtt" path="res://Sprites/Cool Player/coolPlayer.png" id="2_6dcqj"]
 [ext_resource type="Texture2D" uid="uid://4biuj40cbtnf" path="res://Sprites/Shotgun_Idle.png" id="3_tokvq"]
-[ext_resource type="Texture2D" uid="uid://4skfubq7p16w" path="res://Sprites/coolPlayerHandAttack.png" id="5_n58ar"]
-[ext_resource type="Texture2D" uid="uid://7hsesjdlj0co" path="res://Sprites/coolPlayerHandIdle.png" id="6_yxete"]
+[ext_resource type="Texture2D" uid="uid://4skfubq7p16w" path="res://Sprites/Cool Player/coolPlayerHandAttack.png" id="5_n58ar"]
+[ext_resource type="Texture2D" uid="uid://7hsesjdlj0co" path="res://Sprites/Cool Player/coolPlayerHandIdle.png" id="6_yxete"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0ghr0"]
 atlas = ExtResource("2_6dcqj")
@@ -608,6 +608,22 @@ animations = [{
 "speed": 24.0
 }]
 
+[sub_resource type="Animation" id="Animation_yxete"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0ghr0"]
+_data = {
+&"RESET": SubResource("Animation_yxete")
+}
+
+[sub_resource type="Animation" id="Animation_0ghr0"]
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_n58ar"]
+_data = {
+&"RESET": SubResource("Animation_0ghr0")
+}
+
 [node name="GranPlayer" type="CharacterBody2D" unique_id=1952534449]
 collision_layer = 2
 script = ExtResource("1_7qcie")
@@ -616,8 +632,6 @@ script = ExtResource("1_7qcie")
 position = Vector2(-7.6293945e-06, -1)
 scale = Vector2(0.07324219, 0.07324219)
 sprite_frames = SubResource("SpriteFrames_t6gd5")
-animation = &"coolPlayer"
-frame_progress = 0.57199776
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1612008665]
 position = Vector2(-3, 34)
@@ -637,15 +651,18 @@ autostart = true
 position = Vector2(1, 0)
 scale = Vector2(0.1459961, 0.1459961)
 sprite_frames = SubResource("SpriteFrames_1jj5a")
-animation = &"sword_Attack"
-frame = 3
-frame_progress = 0.45503557
 
 [node name="HandAnimate" type="AnimationPlayer" parent="." unique_id=724016807]
+libraries/ = SubResource("AnimationLibrary_0ghr0")
 
 [node name="Downtime" type="Timer" parent="." unique_id=611209556]
 
 [node name="BodyAnimate" type="AnimationPlayer" parent="." unique_id=421746995]
+libraries/ = SubResource("AnimationLibrary_n58ar")
+
+[node name="TimeTillGone" type="Timer" parent="." unique_id=1265232940]
+wait_time = 1.5
 
 [connection signal="timeout" from="PathTimer" to="." method="_on_path_timer_timeout"]
 [connection signal="timeout" from="Downtime" to="." method="_on_cooldown_timeout"]
+[connection signal="timeout" from="TimeTillGone" to="." method="_on_time_till_gone_timeout"]

@@ -27,22 +27,35 @@ func _ready() -> void:
 	damage = stats.damage
 	walkSpeed = stats.walkSpeed
 	cooldown = stats.cooldown
-	spriteBody.modulate = Color(0.372549, 0.619608, 0.627451, 1)
+	spriteBody.modulate = stats.bodyColorOverlay
+	spriteArms.modulate = stats.armColorOverlay
 	spriteArms.rotation = -PI/2 #makes it so that the gun is pointed right, may change
+	
+	handAnim.play("Idle")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	checkHealth()
-	if inRange and not inCooldown: shootWeapon()
-		
-
+	if inRange and inCooldown == false and isAlive: shootWeapon()
+	
 func shootWeapon():
-		var bullet_instance = bullet.instantiate()
-		handAnim.play("Ranged/Shoot")
-		await handAnim.animation_finished
-		get_tree().root.add_child(bullet_instance)
-		bullet_instance.global_position = point.global_position
-		bullet_instance.damage=damage
-		bullet_instance.rotation = spriteArms.rotation
 		setCooldown()
-		handAnim.play("Ranged/Idle")
+		var bullet_instance = bullet.instantiate()
+		handAnim.play_section_with_markers("Attack","","It Flies")
+		await handAnim.animation_finished
+		if NpcGlobal.isAtMaxBullets == false:
+			handAnim.play_section_with_markers("Attack","It Flies","")
+			get_tree().root.add_child(bullet_instance)
+			bullet_instance.global_position = point.global_position
+			bullet_instance.damage=damage
+			bullet_instance.rotation = spriteArms.rotation
+		await handAnim.animation_finished
+		handAnim.play("Idle")
+#
+#func didAnimationReach(sec:float, AnimPlayer:AnimationPlayer):
+	#if AnimPlayer.current_animation_position == sec:
+		#animationReached.emit
+#
+#signal animationReached()
+	
+	
