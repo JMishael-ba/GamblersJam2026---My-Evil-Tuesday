@@ -59,6 +59,7 @@ func game_won() -> void:
 	await transition.animation_finished
 	
 	get_tree().change_scene_to_file("res://scenes/Ending.tscn")
+	
 func health_updated(health : int) -> void:
 	if won: return
 	var max_health : int = PlayerGlobal.player.max_health

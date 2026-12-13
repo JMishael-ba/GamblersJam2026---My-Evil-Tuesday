@@ -6,6 +6,8 @@ const ROLL : float = 800
 const RECOIL : float = 600
 const STAMINA_REGEN_SEC : float = 40
 const PERCENT_HEALTH_PER_SEC : float = 0.05
+const SHOOT_SFX = preload("res://SFX/universfield-shotgun-blast-352038.mp3")
+
 #Checks
 var using_UI : bool = false:
 	set(value):
@@ -157,6 +159,7 @@ func player_shoot() -> void:
 		shotgun_blast.look_at(get_global_mouse_position())
 		
 		shotgun_animation.play("Fire", -1, 1/fire_rate.wait_time)
+		AudioHandler.create_temporary_audio(self, SHOOT_SFX, 0, 1, "Sound Effect")
 		await shotgun_animation.animation_finished
 		shotgun_animation.play("Idle")
 		shotgun_blast.monitoring = false

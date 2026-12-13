@@ -117,6 +117,8 @@ var question_info : Dictionary
 var answered : bool = false
 var mouse_offset : Vector2 = Vector2(-10,-200)
 
+const SCRIBBLE_SFX = preload("res://SFX/freesound_community-scribble_short-104286.mp3")
+
 func _ready() -> void:
 	question_info  = questions.pick_random()
 	
@@ -147,6 +149,7 @@ func option_selected(circle_in : TextureRect, index : int) -> void:
 	
 	suffering_and_waiting.start()
 	await suffering_and_waiting.timeout
+	AudioHandler.create_temporary_audio(self, SCRIBBLE_SFX, 0, 1, "Sound Effect")
 	
 	if question_info["Correct Answer"] == index:
 		exit_game()

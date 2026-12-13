@@ -13,8 +13,12 @@ var scene_pack : Array[CompressedTexture2D] = [
 
 var index : int = 0
 var loading : bool = false
+
+const INTRO_SFX = preload("res://SFX/Bowser fart - Incredible GassyXd3.mp3")
+
 func _ready() -> void:
 	animation_player.play("Out")
+	AudioHandler.create_temporary_audio(self, INTRO_SFX, 0, 1, "Music")
 	scene.size = get_viewport_rect().size
 
 func _process(_delta: float) -> void:
