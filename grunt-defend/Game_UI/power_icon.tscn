@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://b000x3aiwhvme"]
+
+[ext_resource type="Script" uid="uid://djqwqrgsc0tuc" path="res://Game_UI/power_icon.gd" id="1_8tsl0"]
+[ext_resource type="Texture2D" uid="uid://bchcesdbiii1f" path="res://Sprites/Leg_Day.png" id="2_j28pf"]
+
+[node name="PowerIcon" type="Control" unique_id=1200301489]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_8tsl0")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2067066635]
+layout_mode = 0
+offset_right = 50.0
+offset_bottom = 50.0
+texture = ExtResource("2_j28pf")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=80926031]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -14.0
+offset_right = -2.0
+offset_bottom = 15.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.6746966, 0.0023499357, 0.8929599, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+text = "1"
+horizontal_alignment = 2

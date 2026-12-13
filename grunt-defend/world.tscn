@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bouf0jhap4ej8"]
+
+[ext_resource type="PackedScene" uid="uid://gug8ancmgo5w" path="res://Player/player.tscn" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://pys8xebv54j7" path="res://Sprites/City.png" id="1_pkg7o"]
+[ext_resource type="Texture2D" uid="uid://b3q6vjwdc7dc3" path="res://Sprites/MapFloor.png" id="2_gbfbk"]
+[ext_resource type="Texture2D" uid="uid://bt4ew868gy855" path="res://Sprites/MapWalls.png" id="3_ioo17"]
+[ext_resource type="PackedScene" uid="uid://cb3h8jxjg6ajq" path="res://Game_UI/game_ui.tscn" id="3_tlwt5"]
+[ext_resource type="Texture2D" uid="uid://bb3gp1smsjvtd" path="res://Sprites/Plant_Evil_1.png" id="4_gbfbk"]
+[ext_resource type="PackedScene" uid="uid://bddxfhylm41gr" path="res://Task/task_giver.tscn" id="5_036b0"]
+[ext_resource type="Texture2D" uid="uid://dbrf6w2rl7pj2" path="res://Sprites/TicTacToePaper.png" id="5_gbfbk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pkg7o"]
+size = Vector2(999, 373)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gbfbk"]
+size = Vector2(1019, 412)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ioo17"]
+size = Vector2(2964, 420.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wse8f"]
+size = Vector2(3133, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ic0uy"]
+size = Vector2(998, 1106)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3n1d"]
+size = Vector2(156, 930)
+
+[node name="World" type="Node2D" unique_id=1005280485]
+
+[node name="City" type="Sprite2D" parent="." unique_id=803850273]
+position = Vector2(-1034, 6)
+texture = ExtResource("1_pkg7o")
+
+[node name="MapFloor" type="Sprite2D" parent="." unique_id=1561077473]
+texture = ExtResource("2_gbfbk")
+
+[node name="MapWalls" type="Sprite2D" parent="." unique_id=456648075]
+texture = ExtResource("3_ioo17")
+
+[node name="Furniture" type="Node2D" parent="." unique_id=1923301546]
+
+[node name="PlantEvil1" type="Sprite2D" parent="Furniture" unique_id=1611380166]
+position = Vector2(144, -829)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("4_gbfbk")
+
+[node name="TicTacToePaper" type="Sprite2D" parent="Furniture" unique_id=972181199]
+position = Vector2(-1131.25, -1014)
+rotation = -0.171841
+scale = Vector2(0.06601564, 0.067187496)
+texture = ExtResource("5_gbfbk")
+
+[node name="Player" parent="." unique_id=1110578662 instance=ExtResource("1_fj7yv")]
+position = Vector2(1369, -199)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=515794852]
+zoom = Vector2(0.5, 0.5)
+limit_left = -3000
+limit_top = -1350
+limit_right = 1700
+limit_bottom = 1980
+position_smoothing_enabled = true
+
+[node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("3_tlwt5")]
+
+[node name="PlantTaskGiver" parent="." unique_id=1500701644 instance=ExtResource("5_036b0")]
+position = Vector2(151, -734)
+
+[node name="TicTacToeTaskGiver" parent="." unique_id=875840799 instance=ExtResource("5_036b0")]
+position = Vector2(-1138, -947)
+task_type = 1
+
+[node name="ToeGiver" parent="." unique_id=1509693212 instance=ExtResource("5_036b0")]
+position = Vector2(-1438, -36)
+task_type = 4
+
+[node name="CatGiver" parent="." unique_id=288302473 instance=ExtResource("5_036b0")]
+position = Vector2(-1312, 1404)
+task_type = 2
+
+[node name="HomeworkGiver" parent="." unique_id=665398306 instance=ExtResource("5_036b0")]
+position = Vector2(544, 1302)
+task_type = 3
+
+[node name="Borders" type="Node" parent="." unique_id=1387747981]
+
+[node name="Border" type="StaticBody2D" parent="Borders" unique_id=892946179]
+position = Vector2(764, 913.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border" unique_id=40403241]
+position = Vector2(2.5, -59)
+shape = SubResource("RectangleShape2D_pkg7o")
+
+[node name="Border2" type="StaticBody2D" parent="Borders" unique_id=394960137]
+position = Vector2(764, 913.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border2" unique_id=117517816]
+position = Vector2(-1955.5, -39.5)
+shape = SubResource("RectangleShape2D_gbfbk")
+
+[node name="Border3" type="StaticBody2D" parent="Borders" unique_id=1633836495]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/Border3" unique_id=1795208716]
+polygon = PackedVector2Array(-1701, -1080, -1825, -1053, -1993, -970, -2118, -871, -2228, -756, -2284, -682, -2325, -627, -2366, -544, -2401, -457, -2426, -367, -2456, -256, -2475, -108, -2481, 70, -2465, 251, -2402, 440, -2324, 608, -2236, 756, -2148, 854, -2015, 961, -1874, 1028, -1781, 1053, -1701, 1064, -1695, 1338, -2931, 1264, -2834, -1144, -1699, -1180)
+
+[node name="Border4" type="StaticBody2D" parent="Borders" unique_id=1457890987]
+position = Vector2(764, 913.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border4" unique_id=647781307]
+position = Vector2(-980, -2202.75)
+shape = SubResource("RectangleShape2D_ioo17")
+
+[node name="Border5" type="StaticBody2D" parent="Borders" unique_id=118792018]
+position = Vector2(764, 913.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border5" unique_id=1791507632]
+position = Vector2(-784.5, 1503.5)
+shape = SubResource("RectangleShape2D_wse8f")
+
+[node name="Border6" type="StaticBody2D" parent="Borders" unique_id=1402682041]
+position = Vector2(764, 913.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border6" unique_id=69613368]
+position = Vector2(548, 552.5)
+shape = SubResource("RectangleShape2D_ic0uy")
+
+[node name="Border7" type="StaticBody2D" parent="Borders" unique_id=114130606]
+position = Vector2(764, 913.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border7" unique_id=158476937]
+position = Vector2(-2360, 616.5)
+shape = SubResource("RectangleShape2D_k3n1d")
+
+[node name="Border8" type="StaticBody2D" parent="Borders" unique_id=1096925181]
+position = Vector2(764, 913.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Borders/Border8" unique_id=45781929]
+polygon = PackedVector2Array(719, -570.5, 776, -717.5, 818, -871.5, 836, -984.5, 844, -1065.5, 839, -1187.5, 834, -1285.5, 811, -1455.5, 765, -1561.5, 718, -1658.5, 678, -1746.5, 586, -1858.5, 501, -1995.5, 497, -2284.5, 1794, -2286.5, 1834, -10.5, 494, 3.5, 495, -244.5, 590, -357.5, 669, -475.5)
