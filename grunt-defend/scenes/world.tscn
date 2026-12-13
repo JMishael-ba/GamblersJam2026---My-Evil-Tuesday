@@ -12,11 +12,29 @@
 [ext_resource type="Texture2D" uid="uid://2xa26cusxn72" path="res://Sprites/CatBed.png" id="8_dss4m"]
 [ext_resource type="Texture2D" uid="uid://k4aorj5pk33r" path="res://Sprites/Cat.png" id="9_7t5mc"]
 [ext_resource type="PackedScene" uid="uid://cb3h8jxjg6ajq" path="res://Game_UI/game_ui.tscn" id="9_lakw3"]
+[ext_resource type="Texture2D" uid="uid://btfq0edb2icuo" path="res://Sprites/decoration/BowlWater.png" id="10_2lf6f"]
 [ext_resource type="PackedScene" uid="uid://bddxfhylm41gr" path="res://Task/task_giver.tscn" id="10_pm21f"]
+[ext_resource type="Texture2D" uid="uid://bcpnaq02iwvu6" path="res://Sprites/decoration/CatMat.png" id="11_7iits"]
 [ext_resource type="AudioStream" uid="uid://dq04nrv7ejl6x" path="res://SFX/The Player’s Diss Track.wav" id="11_e3hyu"]
+[ext_resource type="Texture2D" uid="uid://bhw84a05v7vbm" path="res://Sprites/decoration/CatTower.png" id="12_oo54l"]
+[ext_resource type="Texture2D" uid="uid://781gvpvetwuy" path="res://Sprites/decoration/Crate.png" id="13_kpybi"]
+[ext_resource type="Texture2D" uid="uid://f5um48i4t04q" path="res://Sprites/decoration/Evil_Couch.png" id="14_ctatt"]
+[ext_resource type="Texture2D" uid="uid://c3t3pmrn3egqu" path="res://Sprites/decoration/HomeworkTable.png" id="15_xgqkh"]
+[ext_resource type="Texture2D" uid="uid://kxl1rpf7ccpn" path="res://Sprites/decoration/Table.png" id="16_kpybi"]
+[ext_resource type="Texture2D" uid="uid://b04t2jqri5k0w" path="res://Sprites/decoration/MoneyBag.png" id="17_ctatt"]
+[ext_resource type="Texture2D" uid="uid://hm6r2g55gvpl" path="res://Sprites/decoration/MoneyStack.png" id="18_xgqkh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lakw3"]
 size = Vector2(2292.9375, 441.94104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_munwf"]
+size = Vector2(43.039066, 40.906372)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctatt"]
+size = Vector2(36.9166, 53.63657)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgqkh"]
+size = Vector2(18.301014, 33.595367)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wse8f"]
 atlas = ExtResource("7_dss4m")
@@ -426,19 +444,190 @@ rotation = -0.171841
 scale = Vector2(0.06601564, 0.067187496)
 texture = ExtResource("6_xo05s")
 
-[node name="TicTacToePaper2" type="Sprite2D" parent="YSort" unique_id=1122507573]
+[node name="Bed" type="Sprite2D" parent="YSort" unique_id=1122507573]
 y_sort_enabled = true
 position = Vector2(-957.00006, 1255)
 rotation = -0.171841
 scale = Vector2(0.10649021, 0.099331945)
 texture = ExtResource("8_dss4m")
 
-[node name="TicTacToePaper3" type="Sprite2D" parent="YSort" unique_id=771421045]
+[node name="Cat" type="Sprite2D" parent="YSort" unique_id=771421045]
 y_sort_enabled = true
 position = Vector2(-962, 1275)
 rotation = -0.171841
 scale = Vector2(0.105258554, 0.114469305)
 texture = ExtResource("9_7t5mc")
+
+[node name="Water" type="Sprite2D" parent="YSort" unique_id=2021625581]
+y_sort_enabled = true
+position = Vector2(-1092, 1360)
+rotation = -0.171841
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("10_2lf6f")
+
+[node name="Mat" type="Sprite2D" parent="YSort" unique_id=2138927455]
+y_sort_enabled = true
+position = Vector2(-1132, 1246)
+rotation = 0.17920904
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("11_7iits")
+
+[node name="Tower" type="Sprite2D" parent="YSort" unique_id=267339227]
+y_sort_enabled = true
+position = Vector2(-767, 1224)
+rotation = -0.112786695
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("12_oo54l")
+
+[node name="Crate" type="Sprite2D" parent="YSort" unique_id=1543332960]
+y_sort_enabled = true
+position = Vector2(400, -895.99994)
+rotation = -0.112786695
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("13_kpybi")
+
+[node name="Crate2" type="Sprite2D" parent="YSort" unique_id=769324119]
+y_sort_enabled = true
+position = Vector2(507.00006, -915.00006)
+rotation = -0.16366339
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("13_kpybi")
+
+[node name="Crate3" type="Sprite2D" parent="YSort" unique_id=529422225]
+y_sort_enabled = true
+position = Vector2(1103, -907)
+rotation = -0.41513285
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("13_kpybi")
+
+[node name="Crate4" type="Sprite2D" parent="YSort" unique_id=1498101935]
+y_sort_enabled = true
+position = Vector2(-1148, 1790.0001)
+rotation = -0.41513285
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("13_kpybi")
+
+[node name="Crate5" type="Sprite2D" parent="YSort" unique_id=1446535376]
+y_sort_enabled = true
+position = Vector2(-1422, 1456)
+rotation = -0.41513285
+scale = Vector2(0.105258554, 0.114469305)
+texture = ExtResource("13_kpybi")
+
+[node name="Couch" type="Sprite2D" parent="YSort" unique_id=2113154243]
+y_sort_enabled = true
+position = Vector2(-1452.9999, -931.0001)
+rotation = -0.007975519
+scale = Vector2(0.21358773, 0.17702562)
+texture = ExtResource("14_ctatt")
+
+[node name="Homework" type="Sprite2D" parent="YSort" unique_id=540452271]
+y_sort_enabled = true
+position = Vector2(538, 1206)
+rotation = -0.007975519
+scale = Vector2(0.21358773, 0.17702562)
+texture = ExtResource("15_xgqkh")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="YSort/Homework" unique_id=1324582494]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Homework/StaticBody2D" unique_id=697222470]
+position = Vector2(51.686035, -301.51123)
+scale = Vector2(32.837524, 28.84395)
+shape = SubResource("RectangleShape2D_munwf")
+
+[node name="Table" type="Sprite2D" parent="YSort" unique_id=570917002]
+y_sort_enabled = true
+position = Vector2(-1370, -343.00003)
+rotation = -0.007975519
+scale = Vector2(0.21358773, 0.17702562)
+texture = ExtResource("16_kpybi")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="YSort/Table" unique_id=548682006]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Table/StaticBody2D" unique_id=1987300587]
+position = Vector2(-46.01416, -62.608765)
+scale = Vector2(46.90625, 17.907701)
+shape = SubResource("RectangleShape2D_ctatt")
+
+[node name="Table2" type="Sprite2D" parent="YSort" unique_id=1578407176]
+y_sort_enabled = true
+position = Vector2(-1464.0001, -743.00006)
+rotation = -0.007975519
+scale = Vector2(0.21358773, 0.17702562)
+texture = ExtResource("16_kpybi")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="YSort/Table2" unique_id=435436365]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="YSort/Table2/StaticBody2D" unique_id=1201311620]
+position = Vector2(-37.023438, -98.80762)
+scale = Vector2(90.054825, 27.0732)
+shape = SubResource("RectangleShape2D_xgqkh")
+
+[node name="MoneyBag" type="Sprite2D" parent="YSort" unique_id=1513300701]
+y_sort_enabled = true
+position = Vector2(-1371.9999, -336)
+rotation = -0.007975519
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("17_ctatt")
+
+[node name="MoneyBag2" type="Sprite2D" parent="YSort" unique_id=1725290664]
+y_sort_enabled = true
+position = Vector2(-836.99994, -884.00006)
+rotation = 0.16880457
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("17_ctatt")
+
+[node name="MoneyBag3" type="Sprite2D" parent="YSort" unique_id=1995883014]
+y_sort_enabled = true
+position = Vector2(-1091, -256)
+rotation = -0.1804918
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("17_ctatt")
+
+[node name="MoneyBag4" type="Sprite2D" parent="YSort" unique_id=1252323519]
+y_sort_enabled = true
+position = Vector2(-1781, 268.99997)
+rotation = -0.1804918
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("17_ctatt")
+
+[node name="MoneyBag5" type="Sprite2D" parent="YSort" unique_id=1546810846]
+y_sort_enabled = true
+position = Vector2(1191.9998, 239)
+rotation = -0.1804918
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("17_ctatt")
+
+[node name="MoneyBag6" type="Sprite2D" parent="YSort" unique_id=2023717430]
+y_sort_enabled = true
+position = Vector2(537.0002, -812.9999)
+rotation = -0.1804918
+scale = Vector2(-0.1, 0.1)
+texture = ExtResource("17_ctatt")
+
+[node name="MoneyPile" type="Sprite2D" parent="YSort" unique_id=1862272707]
+y_sort_enabled = true
+position = Vector2(-1650, 203)
+scale = Vector2(-0.3244892, 0.30971727)
+texture = ExtResource("18_xgqkh")
+
+[node name="MoneyPile2" type="Sprite2D" parent="YSort" unique_id=1001442635]
+y_sort_enabled = true
+position = Vector2(-752, 318)
+scale = Vector2(-0.3244892, 0.30971727)
+texture = ExtResource("18_xgqkh")
+
+[node name="MoneyPile3" type="Sprite2D" parent="YSort" unique_id=159944899]
+y_sort_enabled = true
+position = Vector2(505, 1752)
+scale = Vector2(-0.3244892, 0.30971727)
+texture = ExtResource("18_xgqkh")
+
+[node name="MoneyPile4" type="Sprite2D" parent="YSort" unique_id=1358657721]
+y_sort_enabled = true
+position = Vector2(1076, 139)
+scale = Vector2(-0.3244892, 0.30971727)
+texture = ExtResource("18_xgqkh")
 
 [node name="MrEvil" type="AnimatedSprite2D" parent="YSort" unique_id=1328343199]
 y_sort_enabled = true
@@ -485,7 +674,7 @@ position = Vector2(-962, 1282)
 task_type = 2
 
 [node name="HomeworkGiver" parent="." unique_id=665398306 instance=ExtResource("10_pm21f")]
-position = Vector2(544, 1302)
+position = Vector2(543, 1252)
 task_type = 3
 
 [node name="Borders" type="Node" parent="." unique_id=1387747981]

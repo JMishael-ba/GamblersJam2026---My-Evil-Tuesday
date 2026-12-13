@@ -30,16 +30,16 @@ func _ready() -> void:
 	PlayerGlobal.RemoveNotifTask.connect(task_remove)
 	PlayerGlobal.player.HealthUpdated.connect(health_updated)
 	PlayerGlobal.GameWon.connect(game_won)
+	
 	health_updated(PlayerGlobal.player.health)
 	bomb_animator.play("Loop")
 	transition.play("Enter")
-
 func _process(_delta: float) -> void:
 	var chosen_image : CompressedTexture2D = PlayerGlobal.cigar_images[cigar_index]
 	
 	if health_bar_icon.texture != chosen_image:
 		health_bar_icon.texture = chosen_image
-	
+		
 	if str(PlayerGlobal.player.health) != health_label.text:
 		health_label.text = str(displayed_health) + "/" + str(PlayerGlobal.player.max_health)
 		health_label.text = health_label.text.replace("0", "0 ")
