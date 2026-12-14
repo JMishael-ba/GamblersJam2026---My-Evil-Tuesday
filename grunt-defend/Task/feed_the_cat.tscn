@@ -31,37 +31,37 @@ pivot_offset_ratio = Vector2(0.5, 0)
 texture = ExtResource("4_ah8fk")
 expand_mode = 1
 
-[node name="EatHitBox" type="Control" parent="CatHead" index="0" unique_id=870986393]
+[node name="EatHitBox" type="Control" parent="." index="2" unique_id=870986393]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -101.0
-offset_top = -248.0
-offset_right = 102.0
-offset_bottom = -79.0
+offset_left = -97.0
+offset_top = -352.0
+offset_right = 106.0
+offset_bottom = -183.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="CatBody" type="TextureRect" parent="." index="2" unique_id=1905972334]
+[node name="CatBody" type="TextureRect" parent="." index="3" unique_id=1905972334]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -112.0
-offset_top = -219.0
-offset_right = 102.0
-offset_bottom = -30.0
+offset_left = -109.0
+offset_top = -188.0
+offset_right = 105.0
+offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("5_7hsc3")
 expand_mode = 1
 
-[node name="HandMeat" type="TextureRect" parent="." index="3" unique_id=147471707]
+[node name="HandMeat" type="TextureRect" parent="." index="4" unique_id=147471707]
 layout_mode = 0
 offset_right = 260.0
 offset_bottom = 260.0
@@ -76,13 +76,13 @@ offset_top = 70.0
 offset_right = 254.0
 offset_bottom = 194.0
 
-[node name="TimeBeforeMunch" type="Timer" parent="." index="4" unique_id=783983420]
+[node name="TimeBeforeMunch" type="Timer" parent="." index="5" unique_id=783983420]
 wait_time = 2.0
 one_shot = true
 
-[node name="Pause" type="Timer" parent="." index="5" unique_id=1985972507]
+[node name="Pause" type="Timer" parent="." index="6" unique_id=1985972507]
 one_shot = true
 
-[node name="FeedCooldown" type="Timer" parent="." index="6" unique_id=1735453345]
+[node name="FeedCooldown" type="Timer" parent="." index="7" unique_id=1735453345]
 wait_time = 0.6
 one_shot = true

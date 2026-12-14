@@ -66,7 +66,6 @@ func next_wave():
 	#figure out how to calculate 33 seconds per gua
 	#do a for loop with a range from 0 till totalEnemies -1
 	if wavesPassed < maxWaves:
-		print(wavesPassed)
 		var currentwave = wave[wavesPassed]
 		
 		for i in range(0,totalEnemies-1):

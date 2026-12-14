@@ -29,6 +29,9 @@ var health : int = 100:
 		health = clamp(value, 0, max_health)
 		HealthUpdated.emit(health)
 		
+		if (health == 0):
+			dead = true
+		
 		
 var stamina : float = 100:
 	set(value):
@@ -201,7 +204,5 @@ func set_animation(animation : String, speed : float) -> void:
 		player_animation.play(animation)
 
 func when_gun_shoot_someone(body: Node2D) -> void:
-	print(body)
-	print(body.name)
 	if body is GranPlayer:
 		body.damageNPC(damage)

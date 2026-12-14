@@ -14,7 +14,7 @@ func _ready() -> void:
 	
 func retry_game() -> void:
 	PlayerGlobal.reinitialize()
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	LoadScene.change_scene("World")
 	
 func quit_game() -> void:
 	get_tree().quit()

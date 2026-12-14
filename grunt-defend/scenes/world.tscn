@@ -744,8 +744,6 @@ stream = ExtResource("11_e3hyu")
 volume_db = -10.0
 bus = &"Music"
 
-[node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("9_lakw3")]
-
 [node name="Spawns" type="Node" parent="." unique_id=142157558]
 
 [node name="NPCplacer4" parent="Spawns" unique_id=762276479 instance=ExtResource("24_ctatt")]
@@ -763,3 +761,5 @@ position = Vector2(964, -606)
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=840035985]
 visible = false
 navigation_polygon = SubResource("NavigationPolygon_xgqkh")
+
+[node name="GameUI" parent="." unique_id=45229074 instance=ExtResource("9_lakw3")]

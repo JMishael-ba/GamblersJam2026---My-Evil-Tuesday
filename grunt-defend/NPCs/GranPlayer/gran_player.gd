@@ -124,7 +124,6 @@ func update_animation(moving : bool) -> void:
 '''
 
 func damageNPC(damaged:int):
-	print("hit")
 	health -= damaged
 
 func damagePlayer():
@@ -157,5 +156,4 @@ func _on_cooldown_timeout() -> void:
 	inCooldown=false
 
 func _on_time_till_gone_timeout() -> void:
-	print("actually gone")
 	queue_free()

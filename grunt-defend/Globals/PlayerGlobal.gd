@@ -13,7 +13,7 @@ var compounding_power_ups : int = 0
 #Tasks
 var tasks_failed : int = 0
 var game_win_time : float = 660
-var task_time : float = 40
+var task_time : float = 5
 var task_time_accelerate : float = 0.02
 var current_tasks : Array[TasksGlobal.Tasks]
 var compounded_tasks : int = 0
