@@ -30,6 +30,7 @@ func _ready() -> void:
 	walkSpeed = stats.walkSpeed
 	cooldown = stats.cooldown
 	spriteBody.modulate = stats.bodyColorOverlay
+	spriteArms.modulate = stats.armColorOverlay
 	bulletColor = stats.armColorOverlay
 	spriteArms.rotation = -PI/2 #makes it so that the gun is pointed right, may change
 	
@@ -50,6 +51,7 @@ func shootWeapon():
 			get_tree().root.add_child(bullet_instance)
 			bullet_instance.global_position = point.global_position
 			bullet_instance.bulletSpeed=(walkSpeed/2)*10
+			bullet_instance.modulate=bulletColor
 			bullet_instance.damage=damage
 			bullet_instance.rotation = spriteArms.rotation
 		await handAnim.animation_finished

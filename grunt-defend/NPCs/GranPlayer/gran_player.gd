@@ -29,12 +29,13 @@ extends CharacterBody2D
 
 var inRange = false
 var isAlive = true
-var inCooldown = false #turn to true every attack
+var inCooldown : bool #turn to true every attack
 var disMulti = randf_range(0.8,0.9)
 var speedMulti = randf_range(0.70,2)
 
 func _ready() -> void:
 	set_animation("Idle",1)
+	setCooldown()
 
 func _physics_process(delta: float) -> void:
 	
@@ -124,7 +125,6 @@ func update_animation(moving : bool) -> void:
 '''
 
 func damageNPC(damaged:int):
-	print("hit")
 	health -= damaged
 
 func damagePlayer():
@@ -157,5 +157,4 @@ func _on_cooldown_timeout() -> void:
 	inCooldown=false
 
 func _on_time_till_gone_timeout() -> void:
-	print("actually gone")
 	queue_free()

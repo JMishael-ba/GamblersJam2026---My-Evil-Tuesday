@@ -201,7 +201,5 @@ func set_animation(animation : String, speed : float) -> void:
 		player_animation.play(animation)
 
 func when_gun_shoot_someone(body: Node2D) -> void:
-	print(body)
-	print(body.name)
 	if body is GranPlayer:
 		body.damageNPC(damage)

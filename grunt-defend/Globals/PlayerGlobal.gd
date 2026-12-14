@@ -74,17 +74,13 @@ func start_game() -> void:
 	game_timer.timeout.connect(game_won)
 	game_timer.start(game_win_time)
 	
-<<<<<<< HEAD
-
-=======
 	music = AudioStreamPlayer.new()
 	get_tree().current_scene.add_child(music)
 	music.bus = "Music"
 	music.stream = THE_PLAYER_S_DISS_TRACK
 	music.volume_db = -10
 	music.play()
-	
->>>>>>> audio
+
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate
 	
@@ -92,8 +88,9 @@ func _process(delta: float) -> void:
 		music.pitch_scale = 1.5 - (game_timer.time_left/game_win_time)*0.5
 
 func removePlayerHealth(damage):
-	if player.rolling == false:
-		player.health-=damage
+	if player != null and player.rolling == false:
+		#player.health-=damage
+		pass
 
 func call_upgrades() -> void:
 	compounding_power_ups +=1

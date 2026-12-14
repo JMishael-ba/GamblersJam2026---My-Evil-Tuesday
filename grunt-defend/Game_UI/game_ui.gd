@@ -81,9 +81,10 @@ func health_updated(health : int) -> void:
 			health_animator.play("Damaged")
 	
 	if health == 0:
+		NpcGlobal.queue_freeAllEnemies()
 		transition.play("Transition", -1, 0.5)
-		await transition.animation_finished
-		get_tree().change_scene_to_file("res://scenes/lose.tscn")
+		#await transition.animation_finished
+		get_tree().change_scene_to_file("res://scenes/lose.tscn") #DOESN'T WORK????
 	
 func power_added(power : PowersGlobal.PowerType) -> void:
 	if !power_icons.has(power):

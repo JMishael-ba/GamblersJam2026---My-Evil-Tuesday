@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://c6kjmjk34t0n5"]
 
 [ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_g0lrk"]
+[ext_resource type="PackedScene" uid="uid://h7sy30qw3vdr" path="res://NPCs/Melee/melee_player.tscn" id="1_p02vh"]
 
 [resource]
 script = ExtResource("1_g0lrk")
 minDistance = 250
-NPC_type = "Noodle Kid"
+NPC_type = ExtResource("1_p02vh")
 health = 100
 damage = 1
 walkSpeed = 400

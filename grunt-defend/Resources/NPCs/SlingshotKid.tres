@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://dm842emnnk0xe"]
 
 [ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_mvssh"]
+[ext_resource type="PackedScene" uid="uid://qbfs63fcu25h" path="res://NPCs/Shooter/ranged_player.tscn" id="1_siwe8"]
 
 [resource]
 script = ExtResource("1_mvssh")
 minDistance = 800
-NPC_type = "Slingshot Kid"
+NPC_type = ExtResource("1_siwe8")
 health = 100
 damage = 2
 cooldown = 5.0

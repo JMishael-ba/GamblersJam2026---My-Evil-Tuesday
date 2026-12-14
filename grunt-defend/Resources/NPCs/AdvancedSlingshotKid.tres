@@ -1,14 +1,16 @@
 [gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://c4fb41bqk7efo"]
 
 [ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_1g4o5"]
+[ext_resource type="PackedScene" uid="uid://qbfs63fcu25h" path="res://NPCs/Shooter/ranged_player.tscn" id="1_bdtcg"]
 
 [resource]
 script = ExtResource("1_1g4o5")
 minDistance = 800
-NPC_type = "Advanced Shot Kid"
+NPC_type = ExtResource("1_bdtcg")
 Tier_level = 2
 health = 175
 damage = 2
 cooldown = 3.5
 bodyColorOverlay = Color(0.751, 0, 3.387, 1)
+armColorOverlay = Color(0.092, 1.016, 1.47, 1)
 metadata/_custom_type_script = "uid://dvetihsytb6dd"

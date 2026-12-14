@@ -6,7 +6,7 @@ class_name NPC_class
 @export var slipMulti: float = 0.0005 ##the lower the slipperier
 
 @export_category("Stats")
-@export var NPC_type : String = "Nan"##which type are they
+@export var NPC_type : PackedScene ##Are they ranged or melee?
 @export var Tier_level: int = 1##for the user's sake, so they know how difficult this should be. i.e(Tier 1: dmg, Tier 2: dmg * 1.5, Tier 3: dmg *1.5 *1.5 *1.5 *1.5, Tier 4: dmg * 1.5 * 1.5 * 1.5 * 1.5 * 1.5 * 1.5 * 1.5
 @export var health: int = 3 ##How many hits till it goes away
 @export var damage:int = 10 ##Damage to player
