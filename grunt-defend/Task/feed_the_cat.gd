@@ -33,12 +33,12 @@ var can_feed : bool = true
 var meat_pieces_needed : int = 3
 
 var meat_pieces : Array[Control]
-var mouse_offset : Vector2 = Vector2(0,0)
+var mouse_offset : Vector2 = Vector2(200,170)
 
 func _ready() -> void:
 	neck_offset = Vector2(cat_neck.size.x/2, 0)
 	head_offset = cat_head.size/2
-	body_offset = cat_body.size/2
+	body_offset = Vector2(cat_neck.size.x/2, 66)
 	hand_hitbox_offset = hand_hit_box.size/2
 	
 	pause.start()
@@ -70,7 +70,7 @@ func _input(_event: InputEvent) -> void:
 		
 		add_child(meat_piece)
 		meat_pieces.append(meat_piece)
-		meat_piece.global_position = get_global_mouse_position()
+		meat_piece.global_position = hand_meat.global_position
 		feed_cooldown.start()
 		
 func move_cat() -> void:

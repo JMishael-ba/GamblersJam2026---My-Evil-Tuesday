@@ -27,6 +27,7 @@ TasksGlobal="*uid://g4xfy7jd5eb7"
 SettingsGlobal="*uid://d2se3kp1ayobi"
 AudioHandler="*uid://cfg1nqerf804g"
 NpcGlobal="*uid://dw1jya50plwyx"
+LoadScene="*uid://b4078a7gfbh2r"
 
 [display]
 

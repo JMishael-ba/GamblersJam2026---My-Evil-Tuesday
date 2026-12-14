@@ -29,6 +29,9 @@ var health : int = 100:
 		health = clamp(value, 0, max_health)
 		HealthUpdated.emit(health)
 		
+		if (health == 0):
+			dead = true
+		
 		
 var stamina : float = 100:
 	set(value):

@@ -6,8 +6,8 @@ extends Control
 var scene_pack : Array[CompressedTexture2D] = [
 	preload("uid://qyjho84ywprk"),
 	preload("uid://b1skm1rk3f7nx"),
-	preload("uid://bgcnyjqg3lnj0"),
 	preload("uid://dh1pfxghu185m"),
+	preload("uid://bgcnyjqg3lnj0"),
 	preload("uid://dusi5flaf4ioa")
 ]
 
@@ -31,7 +31,7 @@ func _input(event: InputEvent) -> void:
 	await animation_player.animation_finished
 	
 	if index == scene_pack.size():
-		get_tree().change_scene_to_file("res://scenes/world.tscn")
+		LoadScene.change_scene("World")
 		return
 	loading = false
 	animation_player.play("Out")
