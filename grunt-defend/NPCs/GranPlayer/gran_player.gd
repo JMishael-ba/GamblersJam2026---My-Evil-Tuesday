@@ -38,8 +38,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	var walk_time : float = 0.01 #for sfx
-	var walk_volume : float = -6 #for sfx
 	var previous_magnitude : float = velocity.length()
 	var dir = to_local(navAgent.get_next_path_position()).normalized()
 	if destination != null:
@@ -69,13 +67,6 @@ func _physics_process(delta: float) -> void:
 				velocity = Vector2.ZERO
 
 		update_animation(previous_magnitude)
-	'''
-	if next_velocity != Vector2.ZERO:
-		entity_sfx.play_footstep(walk_time, walk_volume) used previously for footsteps
-		update_animation(true)
-	else:
-		update_animation(false)
-	'''
 	move_and_slide()
 
 #for pathfinding
@@ -106,22 +97,6 @@ func update_animation(previous_magnitude : float) -> void:
 		set_animation("Walking", ratio)
 	else:
 		set_animation("Idle", 1)
-
-'''
-func update_animation(moving : bool) -> void:
-	var next_animation : String = ""
-	if !moving:
-		next_animation = "Idle"
-	else:
-		next_animation = "Walking"
-	
-	
-	if animation_player.current_animation == next_animation: return
-	
-	var animation_speed : float = 1.15
-		
-	animation_player.play(next_animation, 0, animation_speed)
-'''
 
 func damageNPC(damaged:int):
 	health -= damaged

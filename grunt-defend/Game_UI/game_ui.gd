@@ -83,6 +83,7 @@ func health_updated(health : int) -> void:
 	if health == 0:
 		transition.play("Transition", -1, 0.5)
 		await transition.animation_finished
+		NpcGlobal.queue_freeAllEnemies()
 		LoadScene.change_scene("Lose")
 	
 func power_added(power : PowersGlobal.PowerType) -> void:

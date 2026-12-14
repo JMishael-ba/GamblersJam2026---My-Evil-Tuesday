@@ -15,7 +15,7 @@ const EAT_SFX = preload("res://SFX/freesound_community-eating-chips-81092.mp3")
 @onready var cat_neck: TextureRect = $CatNeck
 @onready var cat_head: TextureRect = $CatHead
 @onready var hand_meat: TextureRect = $HandMeat
-@onready var eat_hit_box: Control = $CatHead/EatHitBox
+@onready var eat_hit_box: Control = $EatHitBox
 @onready var hand_hit_box: Control = $HandMeat/HandHitBox
 
 #Timers
