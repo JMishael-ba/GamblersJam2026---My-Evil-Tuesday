@@ -1,10 +1,11 @@
 [gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://cvfxt5qii0ixi"]
 
 [ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_3sk4k"]
+[ext_resource type="PackedScene" uid="uid://h7sy30qw3vdr" path="res://NPCs/Melee/melee_player.tscn" id="1_pdbyc"]
 
 [resource]
 script = ExtResource("1_3sk4k")
-NPC_type = "CardBoard Kid"
+NPC_type = ExtResource("1_pdbyc")
 Tier_level = 2
 health = 225
 damage = 1

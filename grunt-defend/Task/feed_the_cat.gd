@@ -38,7 +38,7 @@ var mouse_offset : Vector2 = Vector2(200,170)
 func _ready() -> void:
 	neck_offset = Vector2(cat_neck.size.x/2, 0)
 	head_offset = cat_head.size/2
-	body_offset = Vector2(cat_neck.size.x/2, 66)
+	body_offset = Vector2(cat_body.size.x/2, 66)
 	hand_hitbox_offset = hand_hit_box.size/2
 	
 	pause.start()
@@ -54,7 +54,7 @@ func _process(delta: float) -> void:
 			meat_pieces.erase(meat)
 			meat.queue_free()
 	
-	var final_position : Vector2 = get_global_mouse_position() + mouse_offset
+	var final_position : Vector2 = get_global_mouse_position() - mouse_offset
 	
 	hand_meat.global_position = lerp(hand_meat.global_position, final_position, 0.3)
 	
@@ -78,11 +78,11 @@ func move_cat() -> void:
 	
 	cat_head.global_position = lerp(cat_head.global_position, cat_final_position, 0.02)
 	
-	var head_joint : Vector2 = cat_head.global_position + head_offset - neck_offset
-	var body_joint : Vector2 = cat_body.global_position + body_offset - neck_offset
+	var head_joint : Vector2 = cat_head.global_position + head_offset
+	var body_joint : Vector2 = cat_body.global_position + body_offset 
 	
-	cat_neck.global_position = head_joint
-	cat_neck.size.y = head_joint.distance_to(body_joint) + 50
+	cat_neck.size.y = head_joint.distance_to(body_joint)+30
+	cat_neck.global_position = head_joint - neck_offset
 	cat_neck.rotation = head_joint.angle_to_point(body_joint) - PI/2
 
 func cat_bite() -> void:

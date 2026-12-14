@@ -57,7 +57,7 @@ func game_won() -> void:
 	transition.play("Transition")
 	
 	await transition.animation_finished
-	
+	NpcGlobal.queue_freeAllEnemies()
 	LoadScene.change_scene("Win")
 	
 func health_updated(health : int) -> void:

@@ -13,7 +13,7 @@ var compounding_power_ups : int = 0
 #Tasks
 var tasks_failed : int = 0
 var game_win_time : float = 660
-var task_time : float = 5
+var task_time : float = 40
 var task_time_accelerate : float = 0.02
 var current_tasks : Array[TasksGlobal.Tasks]
 var compounded_tasks : int = 0
@@ -45,9 +45,9 @@ func _ready() -> void:
 	directory.list_dir_begin()
 	
 	for file : String in directory.get_files():
-		if (file.contains(".import")): continue
-		var cigar_sprite : CompressedTexture2D = load(directory.get_current_dir() + "/" + file)
-		cigar_images.append(cigar_sprite)
+		if (file.contains(".import")):
+			var cigar_sprite : CompressedTexture2D = load(directory.get_current_dir() + "/" + file.trim_suffix(".import"))
+			cigar_images.append(cigar_sprite)
 
 func reinitialize() -> void:
 	upgrade_timer = Timer.new()
@@ -79,7 +79,10 @@ func start_game() -> void:
 	music.bus = "Music"
 	music.stream = THE_PLAYER_S_DISS_TRACK
 	music.volume_db = -10
+	music.process_mode = Node.PROCESS_MODE_ALWAYS
 	music.play()
+	
+	add_task(true)
 
 func _process(delta: float) -> void:
 	task_time -= delta*task_time_accelerate

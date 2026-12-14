@@ -9,6 +9,7 @@
 shader = ExtResource("2_6wm04")
 
 [node name="Settings" type="Control" unique_id=2144548483]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

@@ -671,7 +671,6 @@ limit_right = 1700
 limit_bottom = 1980
 position_smoothing_enabled = true
 
-
 [node name="Spawns" type="Node" parent="YSort" unique_id=142157558]
 
 [node name="NPCplacer4" parent="YSort/Spawns" unique_id=762276479 instance=ExtResource("24_ctatt")]

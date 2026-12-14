@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="NPC_class" format=3 uid="uid://bln5gfnm2trq5"]
 
 [ext_resource type="Script" uid="uid://dvetihsytb6dd" path="res://NPCs/NPC_resource.gd" id="1_444tw"]
+[ext_resource type="PackedScene" uid="uid://h7sy30qw3vdr" path="res://NPCs/Melee/melee_player.tscn" id="1_mjgj5"]
 
 [resource]
 script = ExtResource("1_444tw")
 minDistance = 200
-NPC_type = "Metal Pipe Kid"
+NPC_type = ExtResource("1_mjgj5")
 Tier_level = 4
 health = 1139
 damage = 5

@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 
 func spawnNPC(type:String):
 	var resource = load("res://Resources/NPCs/"+type+".tres") #make sure you write it right
-	var npc = resource.NpcType #HIIII THIS ISNT RIGHT MAYBE 
+	var npc = resource.NPC_type #HIIII THIS ISNT RIGHT MAYBE 
 	var npc_instance = npc.instantiate()
 	npc_instance.stats=resource #does this work??
 	get_tree().root.add_child(npc_instance)
